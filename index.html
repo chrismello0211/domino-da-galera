@@ -871,7 +871,7 @@ img.avimg{pointer-events:none;user-select:none;-webkit-user-drag:none;}
   <button id="btnTheme" class="ghostbtn">🎨 Personalizar</button>
   <div class="specs">sem cadastro · sem anúncios
     <span id="statsLine" class="hidden" style="display:block;margin-top:6px;color:var(--amber2)"></span>
-    <span class="verline" style="display:block;margin-top:4px;font-size:10px;opacity:.4">v2026.07.16d</span></div>
+    <span class="verline" style="display:block;margin-top:4px;font-size:10px;opacity:.4">v2026.07.16f</span></div>
 </div>
 
 <!-- ============ SALA DE ESPERA ============ -->
@@ -1153,7 +1153,7 @@ const CORE = (() => {
           const fL = fits(t, before.L), fR = fits(t, before.R);
           if (isD(t) && fL && fR)      { kind = 'cruzada';  pts = 4; }
           else if (isD(t))             { kind = 'carroça';  pts = 2; }
-          else if (fL && fR)           { kind = 'lá-e-lô';  pts = 3; }
+          else if (fL && fR && before.L !== before.R) { kind = 'lá-e-lô';  pts = 3; }
         }
         st.finished = { type: 'batida', player: p, team: p % 2, kind, points: pts };
       }
@@ -3775,8 +3775,14 @@ function mySeatNow(rm){
   for (let s = 0; s < 4; s++) { const p = r.players[s]; if (p && p.id === ON.id) return s; }
   return -1;
 }
+const HOST_STALE_MS = 45000;   // 45s sem sinal: a chefia da mesa passa adiante
 const hostSeatOf = room => {
-  for (let s = 0; s < 4; s++) { const p = (room.players || {})[s]; if (p && !p.bot) return s; }
+  const ps = room.players || {};
+  for (let s = 0; s < 4; s++) {                       // 1º: quem está de fato online
+    const p = ps[s];
+    if (p && !p.bot && now() - (p.lastSeen || 0) < HOST_STALE_MS) return s;
+  }
+  for (let s = 0; s < 4; s++) { const p = ps[s]; if (p && !p.bot) return s; }
   return 0;
 };
 
@@ -4196,7 +4202,10 @@ function hostDuties(room){
   const ps = room.players || {};
   for (const k in ps) {
     const pl = ps[k];
-    if (pl && !pl.bot && pl.away && now() - pl.away > 90000) {
+    const sumiu = pl && !pl.bot &&
+      ((pl.away && now() - pl.away > 90000) ||
+       (pl.lastSeen && now() - pl.lastSeen > 90000));   // caiu sem avisar
+    if (sumiu) {
       NET.PATCH('rooms/' + ON.code + '/players/' + k, { bot: true, away: null }).catch(() => {});
     }
   }
@@ -4886,6 +4895,8 @@ const APP_NEWS = [
   '👀 <b>Modo espectador</b>: mesa cheia? Assiste ao vivo, manda torcida e senta quando vagar',
   '🐶🦜 <b>Caramelo e Loro</b> ganharam retrato desenhado — a mesa ficou 100% ilustrada',
   '🛠️ Consertado o retrato gigante que cobria as pedras e a jogada que sumia da mesa',
+  '🔌 Se alguém cair no meio da partida, o robô assume e a mesa não trava mais',
+  '🎯 Pontuação corrigida: lá-e-lô só conta quando as duas cabeças da pedra servem às duas pontas',
 ];
 const ONB = [
   { e: '🁫', t: 'Bem-vindo à mesa!', x: 'Casa os números das pedras e seja o primeiro a esvaziar a mão: isso é <b>bater</b>. Nas mesas de 4, você e o parceiro da frente são uma <b>dupla</b>.' },
