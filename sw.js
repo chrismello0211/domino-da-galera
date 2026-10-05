@@ -4,7 +4,7 @@
    - Firebase e cross-origin: NÃO intercepta (multiplayer intacto)
    - notificações locais: clique foca o app
    - update: novo SW fica em espera; o app avisa e ativa quando o jogador tocar */
-const CACHE = 'domino-v4';
+const CACHE = 'domino-v5';
 const SHELL = [
   './',
   './index.html',

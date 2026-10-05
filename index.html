@@ -39,7 +39,7 @@
   --cream:#f7f1e3; --muted:#9fbcac;
   --chalk:#fdf6df;
   --u:46px;
-  /* pedras/tema (Boteco = padrão) */
+  /* pedras/tema (Clássico = padrão) */
   --stone1:#f8f0dc; --stone2:#efe3c6; --stone3:#e3d5b3; --stoneline:#bcae8b;
   --pip1:#55483a; --pip2:#1e180f;
   --pin1:#ecc978; --pin2:#a97e2c;
@@ -852,11 +852,11 @@ img.avimg{pointer-events:none;user-select:none;-webkit-user-drag:none;}
 <div id="menu" class="screen felt">
   <div id="menuTiles"></div>
   <h1>DOMINÓ</h1>
-  <div class="tag">da galera · mesa aberta, cerveja gelada</div>
+  <div class="tag">da galera · mesa aberta, café passado</div>
   <input id="nameIn" placeholder="Seu nome" maxlength="14" autocomplete="off">
   <div id="avRow"></div>
   <div class="menu-btns">
-    <button id="btnLocal" class="bigbtn">Jogar contra a casa</button>
+    <button id="btnLocal" class="bigbtn">Jogar contra robôs</button>
     <button id="btnCreate" class="bigbtn wood">Criar mesa online</button>
     <button id="btnRules" class="bigbtn suave">Como funciona</button>
     <button id="btnJoinShow" class="ghostbtn">Tenho um código</button>
@@ -871,7 +871,7 @@ img.avimg{pointer-events:none;user-select:none;-webkit-user-drag:none;}
   <button id="btnTheme" class="ghostbtn">🎨 Personalizar</button>
   <div class="specs">sem cadastro · sem anúncios
     <span id="statsLine" class="hidden" style="display:block;margin-top:6px;color:var(--amber2)"></span>
-    <span class="verline" style="display:block;margin-top:4px;font-size:10px;opacity:.4">v2026.07.16f</span></div>
+    <span class="verline" style="display:block;margin-top:4px;font-size:10px;opacity:.4">v2026.07.16g</span></div>
 </div>
 
 <!-- ============ SALA DE ESPERA ============ -->
@@ -2781,7 +2781,7 @@ const store = {
    MESAS (temas) — feltro, madeira, pedras, pinos e costas
    ============================================================ */
 const THEMES = [
-  { id: 'boteco', n: 'Boteco',
+  { id: 'boteco', n: 'Clássico',
     felt1: '#215540', felt2: '#0c2a1e', wood: '#2b1c11', wood2: '#4a3320', wood3: '#5c4128', woodhi: '#7a5a38',
     stone1: '#f8f0dc', stone2: '#efe3c6', stone3: '#e3d5b3', stoneline: '#bcae8b',
     pip1: '#55483a', pip2: '#1e180f', pin1: '#ecc978', pin2: '#a97e2c',
@@ -4570,7 +4570,7 @@ function renderWait(){
     d.innerHTML = p
       ? `<div class="sav">${avSVG(p.av)}</div>
          <div class="sinfo"><div class="sname">${esc(p.name)}${p.bot ? ' 🤖' : ''}${!ON.spec && s === view.mySeat ? ' (você)' : ''}</div>
-         <div class="srole">${s === view.hostSeat ? 'dono da mesa' : (p.bot ? 'robô da casa' : 'na mesa')}</div></div>
+         <div class="srole">${s === view.hostSeat ? 'dono da mesa' : (p.bot ? 'robô' : 'na mesa')}</div></div>
          ${s === view.hostSeat ? '<span class="hostStar">⭐</span>' : ''}`
       : `<div class="sav" style="opacity:.35">${avSVG('nino')}</div>
          <div class="sinfo"><div class="sname">vaga aberta</div><div class="srole">toque pra sentar aqui · robô se ninguém vier</div></div>`;
