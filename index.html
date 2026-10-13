@@ -293,6 +293,8 @@ input{font-family:inherit;}
 .mback{width:9px;height:17px;border-radius:2.5px;border:1px solid var(--backbd);
   background:repeating-linear-gradient(45deg, rgba(255,255,255,.09) 0 3px, transparent 3px 6px), linear-gradient(160deg,var(--back1),var(--back2));}
 .botTake{margin-top:2px;font-size:10.5px;font-weight:800;color:#3a2405;background:var(--amber);border-radius:9px;padding:3px 8px;box-shadow:0 2px 5px rgba(0,0,0,.4);}
+.dropcount{margin-top:2px;font-size:10.5px;font-weight:800;color:#ffe9a8;background:rgba(58,36,5,.92);border:1px solid rgba(255,220,140,.4);border-radius:9px;padding:2px 8px;white-space:nowrap;box-shadow:0 2px 5px rgba(0,0,0,.4);animation:dropPulse 1.2s ease-in-out infinite;}
+@keyframes dropPulse{50%{opacity:.62;}}
 
 /* balões de fala */
 .bubble{
@@ -869,9 +871,10 @@ img.avimg{pointer-events:none;user-select:none;-webkit-user-drag:none;}
   <button id="btnInstall" class="ghostbtn hidden">📲 Instalar o app</button>
   <button id="btnStats" class="ghostbtn">📊 Placar</button>
   <button id="btnTheme" class="ghostbtn">🎨 Personalizar</button>
+  <button id="btnHelp" class="ghostbtn">💬 Ajuda e contato</button>
   <div class="specs">sem cadastro · sem anúncios
     <span id="statsLine" class="hidden" style="display:block;margin-top:6px;color:var(--amber2)"></span>
-    <span class="verline" style="display:block;margin-top:4px;font-size:10px;opacity:.4">v2026.07.16g</span></div>
+    <span class="verline" style="display:block;margin-top:4px;font-size:10px;opacity:.4">v2026.07.16h</span></div>
 </div>
 
 <!-- ============ SALA DE ESPERA ============ -->
@@ -2198,6 +2201,7 @@ function ensureOppDOM(rel){
     <div class="oinfo">
       <div class="oname"></div>
       <div class="obacks"></div>
+      <div class="dropcount hidden"></div>
       <button class="botTake hidden">🤖 assumir</button>
     </div>`;
   el.querySelector('.botTake').onclick = () => { onBotTake && onBotTake(el.dataset.seat | 0); };
@@ -3776,6 +3780,8 @@ function mySeatNow(rm){
   return -1;
 }
 const HOST_STALE_MS = 45000;   // 45s sem sinal: a chefia da mesa passa adiante
+const DROP_WARN_MS  = 35000;   // 35s sem sinal: o assento mostra a contagem do robô
+const DROP_BOT_MS   = 60000;   // 60s sem sinal: o robô assume o lugar
 const hostSeatOf = room => {
   const ps = room.players || {};
   for (let s = 0; s < 4; s++) {                       // 1º: quem está de fato online
@@ -4175,6 +4181,32 @@ setInterval(() => {                                   // cão de guarda: SSE mud
   if (now() - (ON.lastMsg || 0) > 20000) resyncOnline();
 }, 8000);
 
+/* aviso de queda: quem ficou sem sinal mostra quanto falta pro robô assumir */
+function dropLabel(age){
+  if (!(age >= DROP_WARN_MS)) return '';
+  const left = Math.ceil((DROP_BOT_MS - age) / 1000);
+  return left > 0 ? '💤 robô em ' + left + 's' : '🤖 assumindo…';
+}
+function dropTick(){
+  const els = document.querySelectorAll('#oppLeft .dropcount, #oppTop .dropcount, #oppRight .dropcount');
+  if (!els.length) return;
+  const room = ON.code && ON.sub && ON.sub.get();
+  const vivo = now() - (ON.lastMsg || 0) < 30000;      // se EU estou sem rede, não acusa ninguém
+  const valeu = room && vivo && room.phase === 'play' && room.g && !(room.pause && room.pause.on) && view.st && !view.st.finished;
+  els.forEach(e => {
+    let tx = '';
+    if (valeu) {
+      const opp = e.closest('.opp');
+      const seat = opp && opp.style.display !== 'none' ? (opp.dataset.seat | 0) : -1;
+      const pl = seat >= 0 ? (room.players || {})[seat] : null;
+      if (pl && !pl.bot && pl.lastSeen) tx = dropLabel(now() - pl.lastSeen);
+    }
+    if (tx) { if (e.textContent !== tx) e.textContent = tx; e.classList.remove('hidden'); }
+    else e.classList.add('hidden');
+  });
+}
+setInterval(dropTick, 1000);
+
 function hostDuties(room){
   if (ON.spec || view.mySeat !== view.hostSeat) return;
   if (room.spec) for (const k in room.spec) {                 // varre torcida sumida
@@ -4201,10 +4233,11 @@ function hostDuties(room){
 
   const ps = room.players || {};
   for (const k in ps) {
+    if (+k === view.mySeat) continue;                 // quem roda isto está vivo: não vira robô
     const pl = ps[k];
     const sumiu = pl && !pl.bot &&
-      ((pl.away && now() - pl.away > 90000) ||
-       (pl.lastSeen && now() - pl.lastSeen > 90000));   // caiu sem avisar
+      ((pl.away && now() - pl.away > DROP_BOT_MS) ||
+       (pl.lastSeen && now() - pl.lastSeen > DROP_BOT_MS));   // caiu sem avisar
     if (sumiu) {
       NET.PATCH('rooms/' + ON.code + '/players/' + k, { bot: true, away: null }).catch(() => {});
     }
@@ -4845,6 +4878,51 @@ function updReady(reg){
 }
 function tryUpdBar(){ if (updRegPending) { const r = updRegPending; updRegPending = null; updReady(r); } }
 
+/* ---------- ajuda, avaliação e reporte de problema ---------- */
+const APP_PKG = 'io.github.chrismello0211.dominodagalera';
+const CONTACT_MAIL = 'christopherhallan@gmail.com';
+const IN_TWA = (() => {                                 // aberto pelo app da Play Store?
+  try {
+    if (store.get('dom_twa') === '1') return true;
+    if ((document.referrer || '').indexOf('android-app://') === 0) { store.set('dom_twa', '1'); return true; }
+  } catch (e) {}
+  return false;
+})();
+function reportBody(ver, sala){
+  return 'Conta aqui o que aconteceu:\n\n\n\n' +
+    '----- não apague, isso ajuda a achar o erro -----\n' +
+    'Versão: ' + ver + '\n' +
+    'Mesa: ' + sala + '\n' +
+    'App da loja: ' + (IN_TWA ? 'sim' : 'não') + '\n' +
+    'Aparelho: ' + navigator.userAgent + '\n';
+}
+function reportProblem(){
+  const vEl = document.querySelector('.verline');
+  const ver = vEl ? vEl.textContent.trim() : '';
+  const local = typeof LOCAL !== 'undefined' && LOCAL.on;
+  const sala = view.online && ON.code ? ON.code + (ON.spec ? ' (espectador)' : '') : (local ? 'partida contra robôs' : 'nenhuma');
+  const url = 'mailto:' + CONTACT_MAIL + '?subject=' + encodeURIComponent('Dominó da Galera: problema ' + ver) +
+              '&body=' + encodeURIComponent(reportBody(ver, sala));
+  showModal('<h2>🐞 Reportar problema</h2><p class="sub">Conta o que aconteceu. O e-mail já vai com a versão do app e o código da mesa, pra achar o erro mais rápido.</p>', [
+    { label: '📧 Abrir e-mail', fn: () => { closeModal(); const a = document.createElement('a'); a.href = url; a.click(); } },
+    { label: 'Copiar o endereço', ghost: true, fn: async () => {
+        try { await navigator.clipboard.writeText(CONTACT_MAIL); toast('Copiado: ' + CONTACT_MAIL, 3200); }
+        catch (e) { toast(CONTACT_MAIL, 4200); }
+        closeModal();
+      } },
+    { label: 'Voltar', ghost: true, fn: closeModal }
+  ]);
+}
+function helpMenu(){
+  showModal('<h2>💬 Ajuda e contato</h2><p class="sub">Achou um erro ou tem uma ideia? Fala com a gente.</p>', [
+    ...(IN_TWA ? [{ label: '⭐ Avaliar na Play Store', fn: () => {
+        closeModal(); window.open('https://play.google.com/store/apps/details?id=' + APP_PKG, '_blank');
+      } }] : []),
+    { label: '🐞 Reportar um problema', ghost: IN_TWA, fn: () => { closeModal(); reportProblem(); } },
+    { label: 'Voltar', ghost: true, fn: closeModal }
+  ]);
+}
+
 function gameMenu(){
   const inGame = LOCAL.on || (view.online && ON.code);
   showModal(`<h2>Mesa</h2>`, [
@@ -4876,6 +4954,7 @@ function gameMenu(){
     ...(view.online && ON.code && view.phase === 'play' && !ON.spec ? [{
       label: '⏸️ Pedir pausa', ghost: true, fn: () => { closeModal(); requestPause(); }
     }] : []),
+    { label: '🐞 Reportar problema', ghost: true, fn: () => { closeModal(); reportProblem(); } },
     ...(inGame ? [{
       label: 'Sair da mesa', ghost: true, fn: () => {
         closeModal();
@@ -4895,8 +4974,9 @@ const APP_NEWS = [
   '👀 <b>Modo espectador</b>: mesa cheia? Assiste ao vivo, manda torcida e senta quando vagar',
   '🐶🦜 <b>Caramelo e Loro</b> ganharam retrato desenhado — a mesa ficou 100% ilustrada',
   '🛠️ Consertado o retrato gigante que cobria as pedras e a jogada que sumia da mesa',
-  '🔌 Se alguém cair no meio da partida, o robô assume e a mesa não trava mais',
+  '🔌 Quem cai no meio da partida aparece com contagem regressiva e o robô assume em 1 minuto: a mesa não trava mais',
   '🎯 Pontuação corrigida: lá-e-lô só conta quando as duas cabeças da pedra servem às duas pontas',
+  '💬 Novo botão <b>Ajuda e contato</b>: avalie o app ou reporte um problema',
 ];
 const ONB = [
   { e: '🁫', t: 'Bem-vindo à mesa!', x: 'Casa os números das pedras e seja o primeiro a esvaziar a mão: isso é <b>bater</b>. Nas mesas de 4, você e o parceiro da frente são uma <b>dupla</b>.' },
@@ -4988,6 +5068,7 @@ function boot(){
   $('#nameIn').addEventListener('change', () => store.set('dom_name', sanitizeName($('#nameIn').value)));
   $('#btnTheme').onclick = () => { SND.tap(); customize(); };
   $('#btnStats').onclick = () => { SND.tap(); HIST.show(); };
+  $('#btnHelp').onclick = () => { SND.tap(); helpMenu(); };
   const sl = $('#statsLine'); if (sl) { sl.style.cursor = 'pointer'; sl.onclick = () => HIST.show(); }
   statsLine();
 
