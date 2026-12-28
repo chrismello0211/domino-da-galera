@@ -7,17 +7,16 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="mobile-web-app-capable" content="yes">
 <title>Dominó da Galera</title>
-<meta name="description" content="Dominó brasileiro em duplas, online com os amigos. Sem cadastro, sem anúncios — cria a mesa e manda o código no zap.">
-<meta property="og:title" content="Dominó da Galera 🁢">
-<meta property="og:description" content="Mesa online com os amigos — sem cadastro, sem anúncios. Toca aqui e senta na mesa.">
+<meta name="description" content="Dominó brasileiro em duplas, online com os amigos ou contra robôs. Sem cadastro e sem anúncios. Cria a mesa e manda o código no zap.">
+<meta property="og:title" content="Dominó da Galera">
+<meta property="og:description" content="Mesa online com os amigos, sem cadastro e sem anúncios. Toca aqui e senta na mesa.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://chrismello0211.github.io/domino-da-galera/">
-<meta property="og:image" content="https://chrismello0211.github.io/domino-da-galera/preview.png">
+<meta property="og:image" content="https://chrismello0211.github.io/domino-da-galera/preview.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Dominó da Galera">
 <meta name="application-name" content="Dominó da Galera">
@@ -75,8 +74,10 @@ input{font-family:inherit;}
 }
 
 /* ================= MENU ================= */
-#menu{align-items:center;justify-content:flex-start;gap:11px;padding:max(20px,env(safe-area-inset-top)) 22px 26px;text-align:center;overflow-y:auto;}
-#menuTiles{display:flex;gap:10px;margin:8px 0 0;transform:rotate(-3deg);}
+#menu{align-items:center;gap:11px;padding:max(16px,env(safe-area-inset-top)) 22px calc(16px + env(safe-area-inset-bottom));text-align:center;overflow-y:auto;}
+#menu:before,#menu:after{content:'';flex:1 0 0;}             /* centraliza sem cortar o topo quando a tela é baixa */
+.mcol{display:contents;}
+#menuTiles{display:flex;gap:9px;margin:4px 0 0;transform:rotate(-3deg);}
 #menuTiles .mt{animation:floaty 3.4s ease-in-out infinite;}
 #menuTiles .mt:nth-child(2){animation-delay:.4s;transform:rotate(6deg);}
 #menuTiles .mt:nth-child(3){animation-delay:.8s;transform:rotate(-5deg);}
@@ -86,24 +87,44 @@ input{font-family:inherit;}
   color:var(--cream);text-shadow:0 4px 0 rgba(0,0,0,.35), 0 0 40px rgba(242,169,59,.22);
   letter-spacing:1px;transform:rotate(-1.2deg);
 }
-#menu .tag{font-family:'Patrick Hand','Segoe Print','Comic Sans MS',sans-serif;color:var(--amber2);font-size:clamp(21px,6vw,28px);margin-top:-8px;transform:rotate(-2deg);}
+#menu .tag{font-family:'Patrick Hand','Segoe Print','Comic Sans MS',sans-serif;color:var(--amber2);font-size:clamp(19px,5.6vw,28px);margin-top:-8px;transform:rotate(-2deg);white-space:nowrap;}
+/* cartão de quem está jogando: rosto + nome */
+#eu{display:flex;align-items:center;gap:13px;width:min(300px,82vw);margin:4px 0 2px;text-align:left;}
+#btnAv{position:relative;flex:0 0 auto;width:74px;height:74px;border-radius:50%;padding:4px;
+  background:rgba(242,169,59,.14);border:2.5px solid var(--amber);transition:transform .12s;}
+#btnAv:active{transform:scale(.95);}
+#avPic,#avPic svg,#avPic img{display:block;width:100%;height:100%;object-fit:contain;}
+#btnAv .troca{position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);font-size:10.5px;font-weight:800;line-height:1;
+  color:#3a2405;background:var(--amber2);padding:4px 9px;border-radius:10px;box-shadow:0 2px 5px rgba(0,0,0,.45);}
+#eu label{flex:1;min-width:0;font-size:12px;font-weight:700;color:var(--muted);}
 #nameIn{
-  width:min(300px,82vw);padding:12px 16px;border-radius:14px;border:2px solid rgba(255,255,255,.18);
-  background:rgba(0,0,0,.28);color:var(--cream);font-size:17px;font-weight:600;text-align:center;outline:none;
+  display:block;width:100%;margin-top:4px;padding:10px 14px;border-radius:14px;border:2px solid rgba(255,255,255,.18);
+  background:rgba(0,0,0,.28);color:var(--cream);font-size:18px;font-weight:700;outline:none;
 }
 #nameIn:focus{border-color:var(--amber);}
-#nameIn::placeholder{color:var(--muted);}
-#avRow{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;max-width:min(380px,92vw);}
-.avpick{
-  width:52px;height:52px;border-radius:50%;padding:4px;
-  background:rgba(0,0,0,.30);border:2.5px solid rgba(255,255,255,.16);
-  transition:transform .12s, border-color .12s, background .12s;
-}
-.avpick svg{width:100%;height:100%;display:block;}
-.avpick img.avimg{width:100%;height:100%;display:block;object-fit:contain;}
-.avpick.on{border-color:var(--amber);background:rgba(242,169,59,.16);transform:scale(1.12);}
-.avpick:active{transform:scale(.94);}
-.menu-btns{display:flex;flex-direction:column;gap:10px;align-items:center;margin-top:4px;}
+#nameIn::placeholder{color:var(--muted);font-weight:600;}
+#avGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 6px;margin-top:14px;}
+.avpick{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11.5px;font-weight:700;color:var(--cream);}
+.avpick .cara{width:62px;height:62px;border-radius:50%;padding:4px;background:rgba(0,0,0,.30);border:2.5px solid rgba(255,255,255,.16);
+  transition:transform .12s, border-color .12s, background .12s;}
+.avpick svg,.avpick img.avimg{width:100%;height:100%;display:block;object-fit:contain;}
+.avpick.on{color:var(--amber2);}
+.avpick.on .cara{border-color:var(--amber);background:rgba(242,169,59,.16);}
+.avpick:active .cara{transform:scale(.94);}
+.menu-btns{display:flex;flex-direction:column;gap:12px;align-items:center;margin-top:4px;}
+.menu-btns .ghostbtn{width:min(300px,82vw);padding:12px 18px;}
+.bigbtn small{display:block;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-size:12px;font-weight:700;letter-spacing:0;opacity:.8;margin-top:1px;}
+#util{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:min(300px,82vw);}
+#util button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px 7px;border-radius:14px;
+  background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.12);font-size:12px;font-weight:700;color:var(--cream);}
+#util button:active{background:rgba(0,0,0,.36);}
+#util i{font-style:normal;font-size:20px;line-height:1.1;}
+#btnInstall{font-size:13.5px;font-weight:700;color:var(--amber2);padding:8px 14px;text-decoration:underline;text-underline-offset:3px;}
+/* chegou pelo link do convite: a mesa do amigo vem na frente de tudo */
+#convite{font-size:15px;font-weight:700;line-height:1.35;max-width:300px;}
+#convite b{color:var(--amber2);}
+#menu.convidado #btnCreate,#menu.convidado #btnJoinShow,#menu.convidado #joinBox{display:none;}
+#menu.convidado #btnLocal{font-size:17px;padding:10px 30px;color:var(--cream);background:rgba(0,0,0,.24);border:1.5px solid rgba(255,255,255,.25);box-shadow:none;}
 .bigbtn{
   font-family:'Lilita One','Arial Rounded MT Bold','Trebuchet MS',sans-serif;font-size:22px;letter-spacing:.5px;color:#3a2405;
   background:linear-gradient(180deg,var(--amber2),var(--amber));
@@ -134,8 +155,32 @@ input{font-family:inherit;}
 }
 #codeIn:focus{border-color:var(--amber);}
 #btnJoinGo{font-size:19px;padding:12px 22px;min-width:0;}
-#menu .specs{color:var(--muted);font-size:12.5px;font-weight:600;letter-spacing:.3px;line-height:1.5;max-width:320px;}
-#netStatus{font-size:12px;color:#e6a4a4;font-weight:700;min-height:16px;}
+#menu .specs{color:var(--muted);font-size:12px;font-weight:600;letter-spacing:.3px;line-height:1.5;max-width:320px;}
+#statsLine{display:block;color:var(--amber2);}
+.verline{display:block;font-size:10px;opacity:.45;}
+#netStatus{font-size:13px;color:#f0b1a6;font-weight:700;min-height:18px;line-height:1.35;max-width:300px;}
+#netStatus.info{color:var(--cream);}
+/* celular baixinho: encolhe o enfeite, não os botões */
+@media (max-height:700px) and (orientation:portrait){
+  #menuTiles .mt{width:36px;height:72px;border-radius:7px;}
+  #menu{gap:9px;}
+  #menu h1{font-size:clamp(44px,13vw,60px);}
+}
+@media (max-height:600px) and (orientation:portrait){
+  #menuTiles{display:none;}
+  .menu-btns .bigbtn{font-size:20px;padding-top:10px;padding-bottom:10px;}
+}
+/* celular deitado: marca de um lado, botões do outro */
+@media (orientation:landscape) and (max-height:540px){
+  #menu{flex-direction:row;justify-content:center;gap:34px;}
+  #menu:before,#menu:after{display:none;}
+  .mcol{display:flex;flex-direction:column;align-items:center;gap:9px;margin:auto 0;}
+  #menuTiles .mt{width:34px;height:68px;border-radius:7px;}
+  #menu h1{font-size:54px;}
+  #menu .tag{font-size:20px;}
+  .menu-btns .bigbtn{font-size:19px;padding-top:9px;padding-bottom:9px;}
+  .menu-btns .ghostbtn{padding:9px 18px;}
+}
 
 /* ================= SALA DE ESPERA ================= */
 #wait{align-items:center;gap:12px;padding:max(16px,env(safe-area-inset-top)) 18px 22px;overflow-y:auto;}
@@ -150,9 +195,11 @@ input{font-family:inherit;}
 .codeplate .clabel{font-size:11px;font-weight:800;letter-spacing:2.5px;color:var(--muted);}
 .codeplate .code{font-family:'Patrick Hand','Segoe Print','Comic Sans MS',sans-serif;font-size:52px;letter-spacing:12px;color:var(--chalk);line-height:1;margin-left:10px;
   text-shadow:0 0 10px rgba(253,246,223,.28);}
-.sharerow{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;}
+.sharerow{display:grid;grid-template-columns:1fr 1fr;gap:9px;width:min(400px,92vw);}
+.sharebtn[hidden]{display:none;}
+.sharerow .sharebtn{padding:12px 6px;}
 .sharebtn{
-  display:flex;align-items:center;gap:7px;font-weight:800;font-size:14px;color:var(--cream);
+  display:flex;align-items:center;justify-content:center;gap:7px;font-weight:800;font-size:14px;color:var(--cream);
   background:rgba(0,0,0,.30);border:1.5px solid rgba(255,255,255,.2);border-radius:14px;padding:9px 15px;
 }
 .sharebtn.wpp{background:#128c4a;border-color:#0d6b38;}
@@ -204,7 +251,7 @@ input{font-family:inherit;}
 .score.bump{animation:bump .5s;}
 @keyframes bump{30%{transform:scale(1.35)}}
 #roundInfo{flex:1;text-align:center;color:#d8c9a8;font-size:12px;font-weight:700;letter-spacing:.4px;line-height:1.15;}
-#roundInfo b{color:var(--cream);}
+#roundInfo b{color:var(--cream);white-space:nowrap;}
 #roundInfo .tgt{display:block;font-size:10px;color:#bfae8a;letter-spacing:.6px;}
 #btnMenu{width:38px;height:38px;border-radius:11px;font-size:19px;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.14);}
 
@@ -289,7 +336,8 @@ input{font-family:inherit;}
 .oinfo{display:flex;flex-direction:column;align-items:center;gap:3px;}
 .oname{font-size:11.5px;font-weight:800;color:var(--cream);max-width:74px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   background:rgba(0,0,0,.30);padding:1px 7px;border-radius:9px;}
-.obacks{display:flex;gap:2.5px;}
+.obacks{display:flex;gap:2.5px;align-items:center;}
+.obacks .nb{font-size:11px;margin-left:2px;color:var(--cream);}
 .mback{width:9px;height:17px;border-radius:2.5px;border:1px solid var(--backbd);
   background:repeating-linear-gradient(45deg, rgba(255,255,255,.09) 0 3px, transparent 3px 6px), linear-gradient(160deg,var(--back1),var(--back2));}
 .botTake{margin-top:2px;font-size:10.5px;font-weight:800;color:#3a2405;background:var(--amber);border-radius:9px;padding:3px 8px;box-shadow:0 2px 5px rgba(0,0,0,.4);}
@@ -298,28 +346,43 @@ input{font-family:inherit;}
 
 /* balões de fala */
 .bubble{
-  position:absolute;top:-10px;left:50%;transform:translate(-50%,-100%);
+  --bx:-50%;--by:-100%;
+  position:absolute;top:-10px;left:50%;transform:translate(var(--bx),var(--by));
   background:var(--chalk);color:#33291a;font-size:15px;
   font-family:'Patrick Hand','Segoe Print','Comic Sans MS',sans-serif;letter-spacing:.2px;
-  padding:5px 12px;border-radius:13px;white-space:nowrap;box-shadow:0 3px 8px rgba(0,0,0,.4);z-index:45;
-  animation:bubIn .22s cubic-bezier(.3,1.4,.5,1);max-width:52vw;white-space:normal;text-align:center;line-height:1.15;min-width:34px;
+  padding:5px 12px;border-radius:13px;box-shadow:0 3px 8px rgba(0,0,0,.4);z-index:45;
+  animation:bubIn .22s cubic-bezier(.3,1.4,.5,1);width:max-content;max-width:min(44vw,200px);white-space:normal;text-align:center;line-height:1.15;min-width:34px;
 }
-@keyframes bubIn{from{transform:translate(-50%,-90%) scale(.6);opacity:0;}}
+@keyframes bubIn{from{transform:translate(var(--bx),calc(var(--by) + 10%)) scale(.6);opacity:0;}}
 .bubble:after{content:'';position:absolute;top:100%;left:50%;transform:translateX(-50%);
   border:6px solid transparent;border-top-color:var(--chalk);}
 .bubble .bemo{font-size:19px;}
-.bubble.think{font-weight:700;font-family:system-ui;}
+.bubble.think{font-weight:700;font-family:system-ui;white-space:nowrap;}
 .bubble.think span{display:inline-block;animation:blink 1s infinite;}
 .bubble.think span:nth-child(2){animation-delay:.2s;} .bubble.think span:nth-child(3){animation-delay:.4s;}
 @keyframes blink{0%,100%{opacity:.2}50%{opacity:1}}
-#oppLeft .bubble{left:16px;transform:translate(0,-100%);}
-#oppLeft .bubble:after{left:22px;}
-#oppRight .bubble{left:auto;right:16px;transform:translate(0,-100%);}
-#oppRight .bubble:after{left:auto;right:22px;transform:none;}
+#oppLeft .bubble, #bub-me{left:0;--bx:0%;}
+#oppLeft .bubble:after, #bub-me:after{left:23px;}
+#oppRight .bubble{left:auto;right:0;--bx:0%;}
+#oppRight .bubble:after{left:auto;right:17px;transform:none;}
 /* o de cima fala PRA BAIXO (senão a barra do placar come a bolha) */
-#oppTop .bubble{top:calc(100% + 9px);bottom:auto;transform:translate(-50%,0);animation:bubInDown .22s cubic-bezier(.3,1.4,.5,1);}
+#oppTop .bubble{top:calc(100% + 9px);bottom:auto;--by:0%;}
 #oppTop .bubble:after{top:auto;bottom:100%;border-top-color:transparent;border-bottom-color:var(--chalk);}
-@keyframes bubInDown{from{transform:translate(-50%,10%) scale(.6);opacity:0;}}
+/* mesa em pé (celular): quem senta dos lados sobe um tico, fala pro lado de dentro
+   e a corrente ganha o resto da mesa */
+#game.empe #oppLeft, #game.empe #oppRight{top:clamp(56px,15%,120px);}
+/* falas em alturas diferentes: na batida falam dois ou três quase juntos, e dá pra ler todo mundo */
+#game.empe #oppLeft .bubble{top:auto;bottom:calc(50% - 20px);left:calc(100% + 11px);--by:0%;}
+#game.empe #oppRight .bubble{top:calc(50% + 21px);right:calc(100% + 11px);--by:0%;}
+#game.empe #oppTop .bubble:not(.think){top:50%;left:calc(100% + 11px);--bx:0%;--by:-50%;}
+#game.empe #oppLeft .bubble:after{top:auto;bottom:12px;left:auto;right:100%;transform:none;border-color:transparent;border-right-color:var(--chalk);}
+#game.empe #oppRight .bubble:after{top:9px;right:auto;left:100%;transform:none;border-color:transparent;border-left-color:var(--chalk);}
+#game.empe #oppTop .bubble:not(.think):after{top:50%;bottom:auto;left:auto;right:100%;transform:translateY(-50%);border-color:transparent;border-right-color:var(--chalk);}
+#game.empe #oppLeft .bubble.think,#game.empe #oppRight .bubble.think{top:50%;bottom:auto;--by:-50%;}
+#game.empe #oppLeft .bubble.think:after,#game.empe #oppRight .bubble.think:after{top:50%;bottom:auto;transform:translateY(-50%);}
+#game.empe #propSlot{top:12px;right:12px;width:50px;}
+#game.empe #dorme.canto{top:12px;bottom:auto;}
+#game.empe #specChip{top:auto;bottom:10px;left:auto;right:10px;}
 
 /* ---------- dorme ---------- */
 #dorme{position:absolute;left:12px;bottom:10px;display:flex;flex-direction:column;align-items:center;gap:3px;z-index:15;opacity:.9;}
@@ -382,10 +445,13 @@ img.avimg{pointer-events:none;user-select:none;-webkit-user-drag:none;}
 .cheer .cn{font-size:10px;font-weight:800;color:var(--cream);opacity:.85;background:rgba(0,0,0,.4);border-radius:999px;padding:1px 7px;}
 @keyframes cheerUp{0%{opacity:0;transform:translateY(18px) scale(.7);}12%{opacity:1;transform:translateY(0) scale(1);}70%{opacity:1;}100%{opacity:0;transform:translateY(-120px) scale(.96);}}
 @keyframes chipIn{from{transform:translate(-50%,8px);opacity:0;}}
-#hand{flex:1;display:flex;gap:8px;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;padding:8px 4px 2px;
-  scrollbar-width:none;
+#hand{flex:1;min-width:0;display:flex;gap:8px;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;padding:22px 4px 6px;margin:-14px 0 -4px;
+  scrollbar-width:none;}
+#hand.rola{                                   /* só escurece a beirada quando tem pedra escondida pra rolar */
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 14px),transparent);
   mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 14px),transparent);}
+#hand.cabe{gap:5px;}
+#hand.cabe .ht{width:var(--htw);}
 #hand::-webkit-scrollbar{display:none;}
 #hand .ht:first-child{margin-left:auto;}
 #hand .ht:last-child{margin-right:auto;}
@@ -447,9 +513,16 @@ img.avimg{pointer-events:none;user-select:none;-webkit-user-drag:none;}
 #modal .sub .pt{color:var(--amber2);font-family:'Lilita One','Arial Rounded MT Bold','Trebuchet MS',sans-serif;font-size:19px;}
 #modal .mbtns{display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap;}
 #modal .mbtns .bigbtn{min-width:0;}
+#modal .mbtns.grade{display:grid;grid-template-columns:1fr 1fr;gap:9px;}
+#modal .mbtns.grade .ghostbtn{padding:12px 6px;font-size:14px;background:rgba(0,0,0,.2);}
+#modal .mbtns.grade .bigbtn,#modal .mbtns.grade .larga{grid-column:1/-1;}
 #modal .rules{font-size:14px;line-height:1.55;color:#e8e0cc;}
 #modal .rules b{color:var(--amber2);}
 #modal .rules p{margin:9px 0;}
+#modal .rules .mini-exp{font-size:13px;color:var(--muted);line-height:1.4;}
+.pts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0;}
+.pts span{background:rgba(0,0,0,.24);border-radius:11px;padding:7px 2px;text-align:center;font-size:12px;font-weight:700;line-height:1.2;}
+#modal .pts b{display:block;color:var(--amber2);font-family:'Lilita One','Arial Rounded MT Bold','Trebuchet MS',sans-serif;font-weight:400;font-size:22px;}
 .reveal{display:flex;flex-direction:column;gap:8px;margin-top:10px;}
 .rrow{display:flex;align-items:center;gap:8px;background:rgba(0,0,0,.22);border-radius:12px;padding:7px 10px;}
 .rrow .rn{font-size:13px;font-weight:800;min-width:64px;max-width:82px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
@@ -460,6 +533,11 @@ img.avimg{pointer-events:none;user-select:none;-webkit-user-drag:none;}
 .mini .half{position:relative;flex:1;}
 .mini .mid{position:absolute;top:50%;left:15%;right:15%;height:1.4px;background:var(--stoneline);transform:translateY(-50%);}
 .mini .pip{width:24%;}
+.fimpl{display:flex;align-items:flex-end;justify-content:center;gap:16px;margin:12px 0 4px;}
+.fimpl span{font-size:14px;font-weight:700;color:var(--muted);text-align:center;min-width:76px;}
+.fimpl b{display:block;font-family:'Lilita One','Arial Rounded MT Bold','Trebuchet MS',sans-serif;font-weight:400;font-size:54px;line-height:1.05;color:var(--amber2);}
+.fimpl span:last-child b{color:var(--blue);}
+.fimpl i{font-style:normal;font-size:26px;color:var(--muted);line-height:54px;}
 .teamsum{display:flex;justify-content:space-between;font-weight:800;font-size:14px;
   background:rgba(0,0,0,.28);border-radius:12px;padding:8px 12px;margin-top:4px;}
 .teamsum .win{color:var(--amber2);}
@@ -473,10 +551,13 @@ img.avimg{pointer-events:none;user-select:none;-webkit-user-drag:none;}
   padding:7px 10px;font-size:13.5px;text-align:left;}
 .histrow b{font-size:15px;}
 .histrow .hico{font-size:17px;}
-.histrow .hmd{opacity:.75;font-size:12px;}
-.histrow .hq2{opacity:.6;font-size:11.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:34%;}
-.histrow .hq{margin-left:auto;opacity:.55;font-size:11px;white-space:nowrap;}
+.histrow .hmd{flex:1;min-width:0;font-size:12.5px;line-height:1.25;}
+.histrow .hmd small{display:block;opacity:.65;font-size:11.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.histrow .hq{margin-left:auto;opacity:.6;font-size:11px;white-space:nowrap;text-align:right;}
 
+.obe{font-size:52px;line-height:1;display:flex;justify-content:center;margin-bottom:10px;}
+.obe .mt{width:42px;height:84px;transform:rotate(-6deg);}
+#modal .obx{font-weight:600;line-height:1.45;margin-top:8px;}
 .obdots{display:flex;gap:7px;justify-content:center;margin:12px 0 2px;}
 .obdots span{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.25);}
 .obdots span.on{background:var(--amber);}
@@ -646,12 +727,14 @@ img.avimg{pointer-events:none;user-select:none;-webkit-user-drag:none;}
   #meCol{flex-direction:column;width:auto;gap:3px;}
   #game{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);}
   #hand{flex:1;display:grid;grid-template-columns:repeat(2,1fr);grid-auto-rows:min-content;
-    gap:6px 4px;justify-items:center;align-content:start;overflow-y:auto;overflow-x:hidden;padding:2px 0;
+    gap:6px 4px;justify-items:center;align-content:start;overflow-y:auto;overflow-x:hidden;padding:12px 0 6px;margin:0;}
+  #hand.rola{
     -webkit-mask-image:linear-gradient(180deg,transparent,#000 12px,#000 calc(100% - 12px),transparent);
     mask-image:linear-gradient(180deg,transparent,#000 12px,#000 calc(100% - 12px),transparent);}
   #hand .ht:first-child{margin-left:0;}
   #hand .ht:last-child{margin-right:0;}
   .ht{width:calc(clamp(33px,10vh,44px) * var(--tileK,1));}
+  .ht.sel{transform:scale(1.07);}
   #turnChip{top:auto;bottom:10px;left:auto;right:calc(100% + 12px);transform:none;white-space:nowrap;}
   #reactPal{left:auto;right:calc(100% + 10px);bottom:6px;top:auto;
     width:min(340px,calc(100vw - 200px));max-height:calc(100dvh - 16px);}
@@ -679,12 +762,14 @@ img.avimg{pointer-events:none;user-select:none;-webkit-user-drag:none;}
   #handbar.myturn{box-shadow:-5px 0 16px rgba(0,0,0,.5), inset 3px 0 0 var(--amber);}
   #meCol{flex-direction:column;width:auto;gap:5px;}
   #hand{flex:1;display:grid;grid-template-columns:repeat(2,1fr);grid-auto-rows:min-content;
-    gap:10px 7px;justify-items:center;align-content:start;overflow-y:auto;overflow-x:hidden;padding:3px 0;
+    gap:10px 7px;justify-items:center;align-content:start;overflow-y:auto;overflow-x:hidden;padding:14px 0 6px;margin:0;}
+  #hand.rola{
     -webkit-mask-image:linear-gradient(180deg,transparent,#000 14px,#000 calc(100% - 14px),transparent);
     mask-image:linear-gradient(180deg,transparent,#000 14px,#000 calc(100% - 14px),transparent);}
   #hand .ht:first-child{margin-left:0;}
   #hand .ht:last-child{margin-right:0;}
   .ht{width:calc(clamp(46px,7.4vh,66px) * var(--tileK,1));}
+  .ht.sel{transform:scale(1.07);}
   #turnChip{top:auto;bottom:12px;left:auto;right:calc(100% + 14px);transform:none;white-space:nowrap;}
   #reactPal{left:auto;right:calc(100% + 12px);bottom:8px;top:auto;
     width:min(380px,calc(100vw - 310px));max-height:calc(100dvh - 20px);}
@@ -723,6 +808,23 @@ img.avimg{pointer-events:none;user-select:none;-webkit-user-drag:none;}
   box-shadow:0 2px 5px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.6);position:relative;}
 .szmini::after{content:'';position:absolute;left:16%;right:16%;top:50%;height:2px;transform:translateY(-50%);
   background:var(--stoneline);border-radius:2px;}
+/* escolha do modo */
+.modos{display:flex;flex-direction:column;gap:7px;margin-top:12px;}
+.modo{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:8px 14px;border-radius:15px;
+  background:rgba(0,0,0,.24);border:2px solid rgba(255,255,255,.14);color:var(--cream);}
+.modo i{font-style:normal;font-size:24px;width:30px;text-align:center;flex:0 0 auto;}
+.modo span{min-width:0;}
+.modo b{display:block;font-family:'Lilita One','Arial Rounded MT Bold','Trebuchet MS',sans-serif;font-weight:400;font-size:17.5px;letter-spacing:.3px;line-height:1.15;}
+.modo small{display:block;font-size:12.5px;font-weight:600;color:var(--muted);line-height:1.25;margin-top:1px;}
+.modo.on{border-color:var(--amber);background:rgba(242,169,59,.13);}
+.modo.on b{color:var(--amber2);}
+.modo:active{transform:scale(.985);}
+.ajuste{display:flex;align-items:center;gap:10px;margin-top:9px;}
+.ajuste>span{flex:0 0 74px;font-size:13px;font-weight:700;color:var(--cream);}
+.seg{flex:1;min-width:0;display:flex;gap:3px;background:rgba(0,0,0,.28);border-radius:13px;padding:4px;}
+.seg button{flex:1 1 auto;min-height:36px;padding:0 3px;white-space:nowrap;border-radius:10px;font-size:13.5px;font-weight:700;color:var(--muted);}
+.seg button.on{background:linear-gradient(180deg,var(--amber2),var(--amber));color:#3a2405;box-shadow:0 2px 6px rgba(0,0,0,.35);}
+#btnCont{display:block;width:100%;min-width:0;font-size:19px;padding:10px 14px;margin:12px 0 6px;}
 .seclab{margin:14px 0 2px;font-family:'Lilita One','Arial Rounded MT Bold','Trebuchet MS',sans-serif;
   font-size:15px;letter-spacing:.6px;color:var(--amber2);text-align:center;}
 
@@ -738,7 +840,6 @@ img.avimg{pointer-events:none;user-select:none;-webkit-user-drag:none;}
 @media (prefers-reduced-motion: reduce){
   *{animation:none !important;transition:none !important;}
 }
-.bigbtn.suave{background:transparent;border:2px dashed var(--wood-dk,#8a5a33);color:var(--ink,#f3e7d3);box-shadow:none;font-size:16px}
 </style>
 </head>
 <body>
@@ -852,29 +953,40 @@ img.avimg{pointer-events:none;user-select:none;-webkit-user-drag:none;}
 
 <!-- ============ MENU ============ -->
 <div id="menu" class="screen felt">
-  <div id="menuTiles"></div>
-  <h1>DOMINÓ</h1>
-  <div class="tag">da galera · mesa aberta, café passado</div>
-  <input id="nameIn" placeholder="Seu nome" maxlength="14" autocomplete="off">
-  <div id="avRow"></div>
-  <div class="menu-btns">
-    <button id="btnLocal" class="bigbtn">Jogar contra robôs</button>
-    <button id="btnCreate" class="bigbtn wood">Criar mesa online</button>
-    <button id="btnRules" class="bigbtn suave">Como funciona</button>
-    <button id="btnJoinShow" class="ghostbtn">Tenho um código</button>
-    <div id="joinBox" class="hidden">
-      <input id="codeIn" maxlength="4" placeholder="ABCD" autocomplete="off" autocapitalize="characters">
-      <button id="btnJoinGo" class="bigbtn">Entrar</button>
+  <div class="mcol">
+    <div id="menuTiles"></div>
+    <h1>DOMINÓ</h1>
+    <div class="tag">da galera · mesa aberta, café passado</div>
+    <div id="eu">
+      <button id="btnAv" aria-label="Trocar de personagem"><span id="avPic"></span><span class="troca">trocar</span></button>
+      <label for="nameIn">Seu nome na mesa
+        <input id="nameIn" placeholder="Escreve aqui" maxlength="14" autocomplete="off">
+      </label>
     </div>
   </div>
-  <div id="netStatus"></div>
-  <button id="btnInstall" class="ghostbtn hidden">📲 Instalar o app</button>
-  <button id="btnStats" class="ghostbtn">📊 Placar</button>
-  <button id="btnTheme" class="ghostbtn">🎨 Personalizar</button>
-  <button id="btnHelp" class="ghostbtn">💬 Ajuda e contato</button>
-  <div class="specs">sem cadastro · sem anúncios
-    <span id="statsLine" class="hidden" style="display:block;margin-top:6px;color:var(--amber2)"></span>
-    <span class="verline" style="display:block;margin-top:4px;font-size:10px;opacity:.4">v2026.07.16h</span></div>
+  <div class="mcol">
+    <div id="convite" class="hidden"></div>
+    <div class="menu-btns">
+      <button id="btnInvite" class="bigbtn hidden">Entrar na mesa</button>
+      <button id="btnLocal" class="bigbtn">Jogar contra robôs<small id="contaLocal" class="hidden"></small></button>
+      <button id="btnCreate" class="bigbtn wood">Criar mesa online</button>
+      <button id="btnJoinShow" class="ghostbtn">Entrar com código</button>
+      <div id="joinBox" class="hidden">
+        <input id="codeIn" maxlength="4" placeholder="ABCD" autocomplete="off" autocapitalize="characters" aria-label="Código da mesa">
+        <button id="btnJoinGo" class="bigbtn">Entrar</button>
+      </div>
+    </div>
+    <div id="netStatus" role="status"></div>
+    <nav id="util">
+      <button id="btnRules"><i>📖</i>Regras</button>
+      <button id="btnStats"><i>📊</i>Placar</button>
+      <button id="btnTheme"><i>🎨</i>Visual</button>
+      <button id="btnHelp"><i>💬</i>Ajuda</button>
+    </nav>
+    <button id="btnInstall" class="hidden">📲 Instalar o app</button>
+    <div class="specs"><span id="statsLine" class="hidden"></span>sem cadastro · sem anúncios
+      <span class="verline">v2026.12.28</span></div>
+  </div>
 </div>
 
 <!-- ============ SALA DE ESPERA ============ -->
@@ -888,10 +1000,10 @@ img.avimg{pointer-events:none;user-select:none;-webkit-user-drag:none;}
     <div class="code" id="codeShow">····</div>
   </div>
   <div class="sharerow">
-    <button id="btnWpp" class="sharebtn wpp">🟢 Chamar no WhatsApp</button>
+    <button id="btnWpp" class="sharebtn wpp">🟢 WhatsApp</button>
     <button id="btnCopy" class="sharebtn">📋 Copiar convite</button>
-    <button id="btnNotif" class="sharebtn" hidden>🔔 Avisar quando for minha vez</button>
   </div>
+  <button id="btnNotif" class="sharebtn" hidden>🔔 Avisar quando for minha vez</button>
   <div id="modePills">
     <button class="pill on" id="btnMode">👥 4 na mesa · 6 pedras + dorme</button>
   </div>
@@ -938,7 +1050,7 @@ img.avimg{pointer-events:none;user-select:none;-webkit-user-drag:none;}
   </main>
   <footer id="handbar" class="woodgrain">
     <div id="saiBar" class="hidden">
-      <span class="sq">Sua dupla venceu — <b>sai tu ou saio eu?</b> 😏</span>
+      <span class="sq">Sua dupla venceu: <b>sai tu ou saio eu?</b> 😏</span>
       <div class="sbtns">
         <button id="saiEu">🫡 Eu saio</button>
         <button id="saiTu">👉 Sai <span id="saiNome"></span></button>
@@ -982,9 +1094,7 @@ img.avimg{pointer-events:none;user-select:none;-webkit-user-drag:none;}
    ============================================================ */
 
 /* ---------- configuração de rede ----------
-   O dominó mora dentro do mesmo Realtime Database do Bolão,
-   no galho /bolao/domino (as regras já liberam esse caminho).
-   Projeto dedicado do dominó. Pra separar/mudar, troque DB aqui.
+   Projeto do Firebase só do dominó. Pra separar/mudar, troque DB aqui.
    ROOT vazio = dados na raiz (/rooms/{code}), casando com as regras. */
 const DB   = 'https://domino-da-galera-default-rtdb.firebaseio.com';
 const ROOT = '';
@@ -2040,17 +2150,17 @@ function resetHandOrder(){ handOrder = []; }
 let onHumanPlay = null, onHumanPass = null, onHumanBuy = null, onBotTake = null; // callbacks do driver ativo
 
 /* ---------- pedaços de pedra ---------- */
-function halfHTML(v){
+function halfHTML(v, deitada){
   const pm = window.__PIPMAP;
   const extra = pm && pm[v]
     ? `;background:radial-gradient(circle at 34% 28%, ${pm[v][0]}, ${pm[v][1]} 72%)`
     : '';
   return '<div class="half">' +
-    PIPS[v].map(([r, c]) => `<span class="pip" style="top:${POS[r]};left:${POS[c]}${extra}"></span>`).join('') +
+    PIPS[v].map(([r, c]) => `<span class="pip" style="top:${POS[deitada ? c : r]};left:${POS[deitada ? r : c]}${extra}"></span>`).join('') +
     '</div>';
 }
-function tileInner(v1, v2){
-  return halfHTML(v1) + halfHTML(v2) + `<span class="mid"></span><span class="pin"></span>`;
+function tileInner(v1, v2, deitada){
+  return halfHTML(v1, deitada) + halfHTML(v2, deitada) + `<span class="mid"></span><span class="pin"></span>`;
 }
 function miniTile(a, b){
   return `<span class="mini">${halfHTML(a)}${halfHTML(b)}<span class="mid"></span></span>`;
@@ -2071,77 +2181,125 @@ function showModal(html, btns, opts){
   const m = $('#modal');
   m.innerHTML = html + '<div class="mbtns"></div>';
   const bb = m.querySelector('.mbtns');
+  if (opts && opts.grade) bb.classList.add('grade');
   (btns || []).forEach(b => {
     const el = document.createElement('button');
-    el.className = b.ghost ? 'ghostbtn' : 'bigbtn';
+    el.className = (b.ghost ? 'ghostbtn' : 'bigbtn') + (b.larga ? ' larga' : '');
     if (!b.ghost) el.style.fontSize = '18px';
     el.textContent = b.label;
     el.onclick = () => { SND.tap(); b.fn && b.fn(); };
     if (b.id) el.id = b.id;
     bb.appendChild(el);
   });
+  if (opts && opts.grade) {                               // sobrou um botão sozinho na fileira? ocupa a linha toda
+    const peq = bb.querySelectorAll('.ghostbtn:not(.larga)');
+    if (peq.length % 2) peq[peq.length - 1].classList.add('larga');
+  }
   $('#modalWrap').classList.remove('hidden');
+  const v = (btns || []).find(b => b.back) || ((btns || []).length === 1 ? btns[0] : null);
+  modalVolta = opts && opts.volta ? opts.volta : (v ? () => v.fn && v.fn() : null);
+  voltaSync();
   return m;
 }
-function closeModal(){ $('#modalWrap').classList.add('hidden'); }
+function closeModal(){ $('#modalWrap').classList.add('hidden'); modalVolta = null; voltaSync(); }
+
+/* ---------- botão voltar do Android ----------
+   Fecha o que está aberto (janela ou mesa) em vez de fechar o jogo.
+   Enquanto tem algo aberto existe UMA entrada a mais no histórico, e só ela. */
+const VOLTA = { armada: false, pula: false, hash: '', t: 0 };
+let modalVolta = null;                                    // o que "voltar" faz na janela aberta (nulo = nada)
+const visivel = s => !$(s).classList.contains('hidden');
+const temAberto = () => visivel('#modalWrap') || !visivel('#menu');
+function voltaSync(){
+  clearTimeout(VOLTA.t);
+  VOLTA.t = setTimeout(() => {
+    const ab = temAberto();
+    try {
+      if (ab && !VOLTA.armada) { VOLTA.armada = true; VOLTA.hash = location.hash; history.pushState({ dom: 1 }, ''); }
+      else if (!ab && VOLTA.armada) { VOLTA.armada = false; VOLTA.pula = true; history.back(); setTimeout(() => { VOLTA.pula = false; }, 900); }
+    } catch (e) {}
+  }, 80);
+}
+const codigoDoLink = () => { const h = (location.hash || '').replace('#', '').toUpperCase(); return /^[A-Z0-9]{4}$/.test(h) ? h : ''; };
+window.addEventListener('popstate', () => {
+  if (VOLTA.pula) {                                       // fui eu que voltei, só acerta o endereço
+    VOLTA.pula = false;
+    const u = location.pathname + location.search + (ON.code ? '#' + ON.code : '');
+    try { if (!$('#menu').classList.contains('convidado')) history.replaceState(null, '', u); } catch (e) {}
+    return voltaSync();
+  }
+  if (!VOLTA.armada) return;
+  if (codigoDoLink() && location.hash !== VOLTA.hash && codigoDoLink() !== ON.code) return;   // é convite novo: hashchange cuida
+  VOLTA.armada = false;
+  if (visivel('#modalWrap')) { if (modalVolta) modalVolta(); }
+  else if (visivel('#wait')) $('#btnLeaveWait').click();
+  else if (visivel('#game')) confirmaSair();
+  voltaSync();
+});
+window.addEventListener('hashchange', () => {             // tocou num convite com o jogo já aberto
+  const h = codigoDoLink();
+  if (!h || ON.code || VOLTA.pula) return;
+  if (LOCAL.on) leaveLocal();
+  closeModal(); $('#codeIn').value = h; convite(h);
+});
+function confirmaSair(){
+  const on = view.online && ON.code;
+  showModal(`<h2>Sair da mesa?</h2><p class="sub">${
+    !on ? 'A partida fica guardada pra você continuar depois.'
+    : ON.spec ? 'Dá pra voltar a assistir com o mesmo código.'
+    : 'Um robô joga no seu lugar até você voltar.'}</p>`, [
+    { label: 'Continuar na mesa', back: true, fn: closeModal },
+    { label: 'Sair da mesa', ghost: true, fn: () => { closeModal(); if (on) leaveOnline(true); else leaveLocal(); } }
+  ]);
+}
 
 function rulesHTML(cfg){
   const n = (cfg && cfg.n) || 4;
   const buy = !!(cfg && cfg.buy);
   const burro = !!(cfg && cfg.burro);
+  const alvo = (cfg && cfg.target) || 6;
+  const tabela = `<div class="pts">
+      <span><b>1</b>simples</span><span><b>2</b>de carroça</span><span><b>3</b>lá-e-lô</span><span><b>4</b>cruzada</span></div>
+    <p class="mini-exp"><b>Lá-e-lô:</b> a última pedra serve nas duas pontas, uma diferente da outra. <b>Cruzada:</b> é uma carroça que serve nas duas.</p>`;
   if (!cfg) {
     return `
   <h2>Como funciona</h2>
   <div class="rules">
-    <p>👥 <b>4 na mesa · 6 pedras + dorme</b> — o clássico em duplas: 6 pedras cada, 4 no dorme (fora do jogo). Batida vale por tipo (1 a 4 pontos), tranca vai no peso.</p>
-    <p>👥 <b>4 na mesa · 7 pedras</b> — igual ao clássico, mas as 28 pedras são todas distribuídas: mais informação, mais estratégia.</p>
-    <p>🐴 <b>4 na mesa · Burrinho</b> — cada um por si! 4 pedras, compra do dorme quando não encaixa, quem bate sai e o último leva castigo. Quatro castigos = 🐴 O BURRO.</p>
-    <p>⚔️ <b>1 contra 1 · 7 pedras</b> — duelo direto, o resto dorme. Pontos normais até fechar a partida.</p>
-    <p>⚔️ <b>1 contra 1 · compra peças</b> — duelo com compra: sem encaixe, pesca no dorme até servir. Só passa quando o dorme seca.</p>
-    <p class="sub" style="margin-top:8px">as regras completas de cada modo aparecem no menu ⚙ dentro da mesa</p>
-  </div>`;
-  }
-  if (buy && !burro) {
-    const alvoTxt = (cfg && cfg.target) || 6;
-    return `
-  <h2>Como funciona</h2>
-  <div class="rules">
-    <p>⚔️ <b>1 contra 1 · 7 pedras (compra peças)</b> — duelo direto com o dorme em jogo.</p>
-    <p>Cada um recebe <b>7 pedras</b>; as outras <b>14 ficam no dorme</b>.</p>
-    <p>Não tem pedra que encaixe? <b>Toca no dorme e compra</b> até achar uma que sirva. Só passa a vez quando o <b>dorme secar</b>.</p>
-    <p><b>Batida</b> vale pelo tipo: simples <b>+1</b> · carroça <b>+2</b> · lá-e-lô <b>+3</b> · cruzada <b>+4</b>.</p>
-    <p><b>Tranca:</b> quem tiver <b>menos pontos na mão</b> leva <b>+1</b>. Empate: ninguém pontua.</p>
-    <p>Vence a partida quem fizer <b>${alvoTxt} pontos</b> primeiro. Quem vence a mão abre a próxima.</p>
+    <p>Encaixa uma pedra numa das pontas da mesa. Quem ficar sem pedra primeiro <b>bateu</b> e ganha a mão.</p>
+    <p>Cada batida vale pontos. Quem chegar na meta (4, 6 ou 10) ganha a partida:</p>
+    ${tabela}
+    <p><b>Trancou?</b> Quando ninguém tem o que jogar, leva 1 ponto quem ficou com menos na mão.</p>
+    <p><b>Nas duplas</b>, quem senta de frente joga junto. No <b>Burrinho</b> é cada um por si: quem sobra leva castigo, e com 4 castigos vira o burro 🐴</p>
+    <p class="sub" style="margin-top:12px;font-size:13px">Dentro da mesa, em ⚙, tem a regra completa do jogo escolhido.</p>
   </div>`;
   }
   if (burro) {
     return `
-  <h2>Como funciona</h2>
+  <h2>Burrinho 🐴</h2>
   <div class="rules">
-    <p>🐴 <b>Burrinho</b> — ${n === 2 ? '<b>1 contra 1</b>' : '<b>4 na mesa, cada um por si</b> (sem duplas!)'}.</p>
-    <p>Cada um começa com <b>4 pedras</b>. Sem encaixe? <b>Toca no dorme e compra</b> até achar uma que sirva — só passa se o dorme secar.</p>
-    <p><b>Quem bate sai da roda</b> e o jogo continua entre os outros. O <b>último que sobrar</b> leva <b>+1 pedra</b> na rodada seguinte (e abre ela).</p>
-    <p>O castigo <b>acumula</b>: 5, 6, 7… Quando a mão de alguém <b>chegaria a 8</b>, essa pessoa é coroada <b>🐴 O BURRO</b> e a partida acaba.</p>
-    <p>Na tranca, leva o castigo quem tiver <b>mais peso na mão</b> entre os que sobraram.</p>
+    <p>${n === 2 ? '<b>1 contra 1</b>.' : '<b>4 na mesa, cada um por si</b>, sem dupla.'}</p>
+    <p>Cada um começa com <b>4 pedras</b>. Não encaixou? <b>Toca no dorme e compra</b> até achar uma que sirva. Só passa a vez quando o dorme acabar.</p>
+    <p><b>Quem bate sai da roda</b> e o jogo continua entre os outros. O <b>último que sobrar</b> começa a próxima rodada com <b>1 pedra a mais</b>.</p>
+    <p>O castigo <b>acumula</b>: 5, 6, 7… Quem <b>chegaria a 8</b> vira <b>o burro</b> e a partida acaba.</p>
+    <p>Se trancar, o castigo vai pra quem tiver <b>mais pontos na mão</b>.</p>
   </div>`;
   }
-  const per = cfg && cfg.per === 7 ? 7 : 6;
-  const dorme = per === 6
-    ? `Cada um recebe <b>6 pedras</b>; as <b>${n === 2 ? 16 : 4} que sobram dormem</b> — ninguém compra, ninguém vê até o fim da mão.`
-    : (n === 2
-      ? `Cada um recebe <b>7 pedras</b>; as <b>14 que sobram dormem</b> — ninguém compra, ninguém vê até o fim da mão.`
-      : `Cada um recebe <b>7 pedras</b> — <b>todas na mesa, sem dorme</b>.`);
+  const per = cfg && cfg.per === 7 ? 7 : 6, sobra = 28 - per * n;
   return `
-  <h2>Como funciona</h2>
+  <h2>${esc(modeOf(cfg).t)}</h2>
   <div class="rules">
-    <p><b>28 pedras</b> (duplo-seis) · ${n === 2 ? '<b>1 contra 1</b>, cada um por si' : '<b>4 jogadores em duplas</b> — quem senta de frente joga junto'}.</p>
-    <p>${dorme}</p>
-    <p><b>1ª mão:</b> quem tiver a maior carroça começa jogando ela. Nas seguintes, quem venceu a anterior abre com qualquer pedra.</p>
-    <p>Na sua vez, encaixe uma pedra numa das pontas. <b>Sem jogada? Passa</b> — dois toques na mesa (aqui ninguém compra).</p>
-    <p><b>Bateu:</b> <b>simples +1</b> · <b>carroça +2</b> · <b>lá-e-lô +3</b> (serve nas duas pontas) · <b>cruzada +4</b> (carroça que serve nas duas).</p>
-    <p><b>Tranca:</b> ${n === 2 ? 'quem tiver <b>menos pontos na mão</b> leva <b>+1</b>' : 'a dupla com <b>menos pontos na mão</b> leva <b>+1</b>'}. Empate: ninguém pontua.</p>
-    ${n === 4 ? '<p>Quando a dupla vence a mão — <b>batida ou tranca</b> — depois das pedras novas ela escolhe quem abre — o famoso <b>"sai tu ou saio eu?"</b> 😏</p>' : ''}
-    <p>Vence a partida quem fizer <b>${(cfg && cfg.target) || 6} pontos</b> primeiro.</p>
+    <p>${n === 2 ? '<b>Um contra o outro</b>, ' : '<b>4 na mesa, em duplas</b>: quem senta de frente joga junto. Cada um recebe '}<b>${per} pedras</b>${n === 2 ? ' pra cada' : ''}${
+      sobra ? ` e <b>${sobra} ficam no dorme</b>` : ', e não sobra nenhuma no dorme'}.</p>
+    <p><b>Primeira mão:</b> quem tiver a maior carroça abre com ela. Depois, abre quem venceu a mão anterior, com a pedra que quiser.</p>
+    <p>${buy ? 'Não encaixou? <b>Toca no dorme e compra</b> até achar uma que sirva. Só passa a vez quando o dorme acabar.'
+             : 'Não tem pedra que encaixe? <b>Passa a vez</b>. Aqui ninguém compra.'}</p>
+    <p><b>Quanto vale bater:</b></p>
+    ${tabela}
+    <p><b>Trancou?</b> ${n === 2 ? 'Quem tiver <b>menos pontos na mão</b> leva 1. Empatou, ninguém leva.'
+      : per === 6 ? 'A <b>menor mão da mesa</b> dá 1 ponto pra dupla dela. Se empatar entre as duplas, vale a soma dos dois parceiros.'
+                  : 'A dupla com <b>menos pontos na mão</b> (somando os dois) leva 1. Empatou, ninguém leva.'}</p>
+    ${n === 4 ? '<p>A dupla que vence a mão olha as pedras novas e escolhe quem abre: <b>"sai tu ou saio eu?"</b> 😏</p>' : ''}
+    <p>Ganha quem fizer <b>${alvo} pontos</b> primeiro.</p>
   </div>`;
 }
 
@@ -2152,7 +2310,7 @@ function renderTop(){
   if (tb) tb.classList.toggle('burro', !!(view.st && view.st.burro));
   if (view.st && view.st.burro) {
     const ri = $('#roundInfo');
-    if (ri) ri.innerHTML = `<b>${view.m.roundNum}ª rodada</b><span>🐴 Burrinho</span>`;
+    if (ri) ri.innerHTML = `<b>${view.m.roundNum}ª rodada</b><span class="tgt">🐴 Burrinho</span>`;
     return;
   }
   if (!$('#roundLabel')) {           // voltando do burro pro clássico: recompõe o centro
@@ -2240,14 +2398,16 @@ function renderOpps(){
     el.className = 'opp' + (view.st.turn === seat && !view.st.finished ? ' turn' : '');
     const slot = el.querySelector('.avslot');
     if (slot.dataset.av !== seatAv(seat)) { slot.dataset.av = seatAv(seat); slot.innerHTML = avSVG(seatAv(seat)); }
-    el.querySelector('.oname').textContent = seatName(seat) + (p.bot ? ' 🤖' : '');
+    el.querySelector('.oname').textContent = seatName(seat) + (p.bot && view.online ? ' 🤖' : '');   // contra robôs, todo mundo já sabe
     const nn = view.st.hands[seat].length;
     const backs = el.querySelector('.obacks');
     const fora = view.st.burro && !nn && !view.st.finished;
     const bkey = fora ? 'out' : String(nn);
     if (backs.dataset.n !== bkey) {
       backs.dataset.n = bkey;
-      backs.innerHTML = fora ? '<span class="outb">bati ✔</span>' : '<span class="mback"></span>'.repeat(nn);
+      backs.innerHTML = fora ? '<span class="outb">bati ✔</span>'
+        : nn > 7 ? '<span class="mback"></span>'.repeat(4) + `<b class="nb">×${nn}</b>`
+        : '<span class="mback"></span>'.repeat(nn);
     }
     el.classList.toggle('outp', fora);
     const pen = view.st.burro && view.m && view.m.pen ? (view.m.pen[seat] || 0) : 0;
@@ -2300,25 +2460,72 @@ function chatBubble(seat, entry){
 }
 
 /* ---------- mesa / corrente ---------- */
+const mesaEmPe = () => { const t = $('#table'); return t.clientHeight > t.clientWidth; };
 function boardArea(){
   const r = $('#board').getBoundingClientRect();
-  const top = window.innerHeight < 540 ? 62 : 82;
-  const bottom = 14;
-  const side = r.width < 480 ? 46 : 72;
-  return { w: Math.max(120, r.width - side * 2), h: Math.max(120, r.height - top - bottom),
+  const st = view.st, emPe = r.height > r.width;
+  let top = window.innerHeight < 540 ? 62 : 82, bottom = 14, side = r.width < 480 ? 46 : 72;
+  if (emPe && st) {                       // em pé: a corrente usa todo o espaço livre abaixo de quem senta dos lados
+    side = 14;
+    if ((st.n || 4) === 4) top = $('#oppLeft').offsetTop + (st.burro ? 108 : 94);
+    if (st.buy) bottom = 64;              // o dorme fica embaixo, à mão, nos modos em que se compra
+  }
+  return { w: Math.max(120, r.width - side * 2), h: Math.max(120, r.height - top - bottom), emPe,
            cx: r.width / 2, cy: top + (r.height - top - bottom) / 2, rw: r.width, rh: r.height };
 }
-function currentMaxX(){
-  const a = boardArea();
-  return a.w > a.h ? 7 : 5;
+
+/* quantas pedras cabem por fileira: escolhe a largura que deixa a corrente maior na tela
+   e só rearruma quando compensa, pra mesa não ficar se mexendo à toa */
+const FILEIRAS = [2.5, 3, 3.5, 4, 4.5, 5, 6, 7, 8];
+const fileira = { mx: 0, len: 0, key: '' };
+function medeCorrente(st, mx, a, teto){
+  const { tiles, slots } = CORE.layoutChain(st.line, st.anchor, mx);
+  let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+  for (const r of [...tiles, slots.L, slots.R]) {          // conta as duas pontas: escolher o lado não muda o zoom
+    x0 = Math.min(x0, r.x); y0 = Math.min(y0, r.y);
+    x1 = Math.max(x1, r.x + r.w); y1 = Math.max(y1, r.y + r.h);
+  }
+  const pad = a.emPe ? .25 : .5;
+  return { tiles, slots, cx: (x0 + x1) / 2 * U, cy: (y0 + y1) / 2 * U,
+           s: Math.min(a.w / ((x1 - x0 + pad * 2) * U), a.h / ((y1 - y0 + pad * 2) * U), teto) };
+}
+function melhorFileira(st, a, teto){
+  if (!a.emPe) return a.w > a.h ? 7 : 5;
+  const len = st.line.length, key = Math.round(a.w) + 'x' + Math.round(a.h) + '@' + teto.toFixed(2);
+  const segue = fileira.mx && fileira.key === key && len >= fileira.len;
+  if (segue && len === fileira.len) return fileira.mx;
+  let melhor = 0, mx = 5;
+  for (const f of FILEIRAS) {
+    if (a.rw >= 600 && f < 5) continue;                    // tablet tem largura de sobra: fileira comprida
+    const s = medeCorrente(st, f, a, teto).s;
+    if (s > melhor * 1.02) { melhor = s; mx = f; }
+  }
+  if (segue && medeCorrente(st, fileira.mx, a, teto).s >= melhor * .86) mx = fileira.mx;
+  fileira.mx = mx; fileira.len = len; fileira.key = key;
+  return mx;
+}
+/* a corrente mudou de fileiras: cada pedra desliza até o lugar novo, em vez de pular */
+function deslizaPedras(chain, velhas, novaId){
+  chain.querySelectorAll('.tile').forEach(d => {
+    const v = velhas.get(d.dataset.id);
+    if (!v || d.dataset.id === novaId || !d.animate) return;
+    const dx = v.x - (d.offsetLeft + d.offsetWidth / 2), dy = v.y - (d.offsetTop + d.offsetHeight / 2);
+    let giro = v.ang - (+d.dataset.ang);
+    if (giro > 180) giro -= 360; if (giro < -180) giro += 360;
+    if (!giro && Math.abs(dx) < 1 && Math.abs(dy) < 1) return;
+    const rot = d.style.getPropertyValue('--rot') || '0deg';
+    d.animate([{ transform: `translate(${dx}px,${dy}px) rotate(${giro}deg)` }, { transform: `rotate(${rot})` }],
+      { duration: 480, easing: 'cubic-bezier(.22,.9,.3,1)' });
+  });
 }
 function renderBoard(showSlots){
   if (!view.st) return;
   const st = view.st;
   const chain = $('#chain');
   const hint = $('#boardHint');
-  chain.innerHTML = '';
+  $('#game').classList.toggle('empe', mesaEmPe());
   const dm0 = $('#dorme');
+  dm0.classList.toggle('canto', !st.buy);
   const temDorme = st.per * (st.n || 4) < 28;
   dm0.style.display = temDorme ? '' : 'none';
   if (temDorme) {
@@ -2328,36 +2535,43 @@ function renderBoard(showSlots){
     }
     const nd = st.dorme.length;
     const db = dm0.querySelector('.dbacks');
-    if (db.dataset.n != nd) { db.dataset.n = nd; db.innerHTML = '<span class="mback"></span>'.repeat(Math.min(nd, 7)); }
+    const vis = Math.min(nd, st.buy ? 7 : 4);
+    if (db.dataset.n != vis) { db.dataset.n = vis; db.innerHTML = '<span class="mback"></span>'.repeat(vis); }
     const mostraN = st.buy || st.burro || (st.n || 4) === 2;
     dm0.querySelector('.dlabel').textContent = 'DORME' + (mostraN ? ' ×' + nd : '');
   }
   if (!st.line.length) {
+    chain.innerHTML = '';
+    fileira.mx = 0;
     hint.classList.remove('hidden');
+    const maior = st.forced && st.forced[0] === st.forced[2] ? 'carroça' : 'pedra';      // no 1 contra 1 pode não ter saído carroça
     hint.textContent = st.turn === view.mySeat
-      ? (st.forced ? 'Você tem a maior carroça — ela abre o jogo' : 'Sua vez de abrir a mesa')
-      : seatName(st.turn) + (st.forced ? ' abre com a maior carroça…' : ' vai abrir o jogo…');
+      ? (st.forced ? `Você tem a maior ${maior}: ela abre o jogo` : 'Sua vez de abrir a mesa')
+      : seatName(st.turn) + (st.forced ? ` abre com a maior ${maior}…` : ' vai abrir o jogo…');
     chain.style.transform = 'translate(0,0) scale(1)';
     return;
   }
   hint.classList.add('hidden');
 
-  const { tiles, slots } = CORE.layoutChain(st.line, st.anchor, currentMaxX());
+  const a = boardArea();
+  const teto = (a.rw < 480 ? 1.12 : 1.3) * (window.__TILEK || 1);      // no celular, a pedra da mesa não passa da pedra da mão
+  const mxAntes = fileira.mx, eraKey = fileira.key;
+  const mx = melhorFileira(st, a, teto);
+  let velhas = null;
+  if (a.emPe && mxAntes && mx !== mxAntes && eraKey === fileira.key && !reduceMotion && !chain.classList.contains('noanim')) {
+    velhas = new Map();
+    chain.querySelectorAll('.tile').forEach(d => velhas.set(d.dataset.id,
+      { x: d.offsetLeft + d.offsetWidth / 2, y: d.offsetTop + d.offsetHeight / 2, ang: +d.dataset.ang }));
+  }
+  chain.innerHTML = '';
+  const { tiles, slots, s, cx, cy } = medeCorrente(st, mx, a, teto);
   const lastId = st.lastPlay ? st.lastPlay.tileId : null;
-
-  let minX = 1e9, minY = 1e9, maxX = -1e9, maxY = -1e9;
-  const consider = r => {
-    minX = Math.min(minX, r.x); minY = Math.min(minY, r.y);
-    maxX = Math.max(maxX, r.x + r.w); maxY = Math.max(maxY, r.y + r.h);
-  };
-  tiles.forEach(consider);
   const e = CORE.ends(st);
   const ghostEnds = [];
   if (showSlots && selected && st.turn === view.mySeat) {
     legal.filter(m => m.tile.id === selected).forEach(m => {
       ghostEnds.push({ end: m.end, slot: slots[m.end], v: m.end === 'L' ? e.L : e.R });
     });
-    ghostEnds.forEach(g => consider(g.slot));
   }
 
   for (const t of tiles) {
@@ -2374,8 +2588,10 @@ function renderBoard(showSlots){
     }
     const rot = ((hash(t.id) % 5) - 2) * 0.8;
     d.style.cssText = `left:${t.x * U + 2.5}px; top:${t.y * U + 2.5}px; width:${t.w * U - 5}px; height:${t.h * U - 5}px; --rot:${rot}deg;`;
+    d.dataset.id = t.id;
+    d.dataset.ang = (t.vert ? 90 : 0) + (t.v1 <= t.v2 ? 0 : 180);       // pra onde a pedra aponta (usado ao rearrumar)
     d.setAttribute('aria-label', `pedra ${t.v1} e ${t.v2}`);
-    d.innerHTML = tileInner(t.v1, t.v2);
+    d.innerHTML = tileInner(t.v1, t.v2, !t.vert);
     chain.appendChild(d);
   }
   for (const g of ghostEnds) {
@@ -2388,14 +2604,13 @@ function renderBoard(showSlots){
     chain.appendChild(d);
   }
 
-  // escala pra caber na mesa
-  const a = boardArea();
-  const pad = 0.5;
-  const bw = (maxX - minX + pad * 2) * U, bh = (maxY - minY + pad * 2) * U;
-  const s = Math.min(a.w / bw, a.h / bh, 1.3 * (window.__TILEK || 1));
-  const cx = (minX + maxX) / 2 * U, cy = (minY + maxY) / 2 * U;
-  const offY = a.cy - a.rh / 2;
-  chain.style.transform = `translate(${-cx * s}px, ${(-cy * s) + offY}px) scale(${s})`;
+  const offY = a.cy - a.rh / 2;                            // a escala já vem pronta de medeCorrente
+  const px = -cx * s, py = -cy * s + offY;
+  chain.style.setProperty('--panx', px + 'px');            // a batidinha da pedra usa estes valores
+  chain.style.setProperty('--pany', py + 'px');
+  chain.style.setProperty('--pans', s);
+  chain.style.transform = `translate(${px}px, ${py}px) scale(${s})`;
+  if (velhas) deslizaPedras(chain, velhas, lastId);
 }
 
 /* ---------- minha mão ---------- */
@@ -2430,7 +2645,7 @@ function renderHand(dealAnim){
   }
   else if (st.burro && !st.hands[view.mySeat].length) {
     chip.classList.remove('hidden'); chip.className = 'wait'; chip.id = 'turnChip';
-    chip.textContent = '✔ você bateu — assistindo';
+    chip.textContent = '✔ você bateu, agora é assistir';
   }
   else {
     chip.classList.remove('hidden'); chip.className = 'wait'; chip.id = 'turnChip';
@@ -2448,7 +2663,7 @@ function renderHand(dealAnim){
   }
   const bh = $('#boardHint');
   if (bh) {
-    if (canBuy) { bh.textContent = 'Sem encaixe — toca no DORME pra comprar 🐴'; bh.classList.remove('hidden'); bh.dataset.buy = '1'; }
+    if (canBuy) { bh.textContent = 'Não encaixou? Toca no dorme pra comprar'; bh.classList.remove('hidden'); bh.dataset.buy = '1'; }
     else if (bh.dataset.buy) { bh.classList.add('hidden'); bh.dataset.buy = ''; }
   }
   orderedHand().forEach((t, i) => {
@@ -2480,6 +2695,29 @@ function renderHand(dealAnim){
     d.onpointerdown = ev => startDrag(ev, d, t, can, myTurn);
     hb.appendChild(d);
   });
+  cabeMao();
+}
+
+/* a mão inteira na tela: aperta um pouco as pedras antes de precisar rolar */
+function cabeMao(){
+  const hb = $('#hand'), n = hb.children.length;
+  hb.classList.remove('cabe', 'rola');
+  if (!n || !hb.clientWidth) return;
+  const cs = getComputedStyle(hb), emGrade = cs.display === 'grid';
+  const w0 = hb.firstElementChild.offsetWidth;
+  let w;
+  if (emGrade) {                                           // deitado: duas colunas, aperta pela altura
+    const fil = Math.ceil(n / 2), alt = hb.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    if (fil * w0 * 2 + (fil - 1) * 6 <= alt) return;
+    w = Math.floor((alt - (fil - 1) * 6) / fil / 2 * 10) / 10;
+  } else {
+    const larg = hb.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    if (n * w0 + (n - 1) * 8 <= larg) return;
+    w = Math.min(w0, Math.floor((larg - (n - 1) * 5) / n * 10) / 10);
+  }
+  if (curSize.k > 1 || w < Math.max(31, w0 * .74)) { hb.classList.add('rola'); return; }   // pediu pedra grande, ou é pedra demais: rola
+  hb.style.setProperty('--htw', w + 'px');
+  hb.classList.add('cabe');
 }
 
 /* arrasto: decide entre JOGAR (sobe) e ORGANIZAR (pro lado)
@@ -2690,15 +2928,15 @@ function revealHTML(){
     head = souEu ? '🐴 Você ficou por último!' : `🐴 ${esc(seatName(f.burro))} ficou por último!`;
     const prox = 4 + ((view.m && view.m.pen && view.m.pen[f.burro]) || 0) + 1;
     sub = f.how === 'tranca'
-      ? `trancou — mais peso na mão leva o castigo · próxima com <span class="pt">${prox}</span> pedras`
-      : `leva <span class="pt">+1</span> pedra — próxima rodada com <span class="pt">${prox}</span>`;
+      ? `Trancou, e o castigo vai pra mão mais pesada. A próxima vem com <span class="pt">${prox}</span> pedras`
+      : `Leva <span class="pt">+1</span> de castigo: na próxima rodada começa com <span class="pt">${prox}</span>`;
   } else if (f.type === 'batida') {
     const kindTx = { simples: 'batida simples', carroça: 'batida de carroça',
                      'lá-e-lô': 'lá-e-lô!', cruzada: 'CRUZADA!' }[f.kind];
     const mine = !ON.spec && f.team === myT;
     head = ON.spec ? '🎉 ' + esc(seatName(f.player)) + ' bateu!'
-         : mine ? '🎉 ' + (f.player === view.mySeat ? 'Você bateu!' : seatName(f.player) + ' bateu!')
-                : seatName(f.player) + ' bateu…';
+         : mine ? '🎉 ' + (f.player === view.mySeat ? 'Você bateu!' : esc(seatName(f.player)) + ' bateu!')
+                : esc(seatName(f.player)) + ' bateu…';
     sub = `${kindTx} · <span class="pt">+${f.points}</span> pra ${(st.n || 4) === 2
       ? (ON.spec ? esc(seatName(f.team)) : (mine ? 'você' : esc(seatName(1 - myT))))
       : (ON.spec ? 'a dupla ' + (f.team === 0 ? 'AMARELA' : 'AZUL') : (mine ? 'NÓS' : 'ELES'))}`;
@@ -2707,10 +2945,10 @@ function revealHTML(){
     const quem = (st.n || 4) === 2
       ? (ON.spec ? esc(seatName(f.team)) : (f.team === myT ? 'você' : esc(seatName(1 - myT))))
       : (ON.spec ? 'a dupla ' + (f.team === 0 ? 'AMARELA' : 'AZUL') : (f.team === myT ? 'NÓS' : 'ELES'));
-    sub = f.team == null ? 'Empate no peso — ninguém pontua'
+    sub = f.team == null ? 'Empatou nos pontos da mão, ninguém leva'
         : f.low != null
-          ? `Menor mão: <b>${!ON.spec && f.low === view.mySeat ? 'você' : esc(seatName(f.low))}</b> (${f.sums[f.low]}) — <span class="pt">+1</span> pra ${quem}`
-          : `Menos pedra na mão: <span class="pt">+1</span> pra ${quem}`;
+          ? `Menor mão: <b>${!ON.spec && f.low === view.mySeat ? 'você' : esc(seatName(f.low))}</b> (${f.sums[f.low]}). <span class="pt">+1</span> pra ${quem}`
+          : `Menos pontos na mão: <span class="pt">+1</span> pra ${quem}`;
   }
   const n = st.n || 4;
   const medal = p => {
@@ -2737,8 +2975,8 @@ function revealHTML(){
   const indiv = f.type === 'tranca' && f.low != null;
   const meuWin  = indiv ? f.team === myT     : tMy <= tOp;
   const opWin   = indiv ? f.team === 1 - myT : tOp <= tMy;
-  const lblMy = ON.spec ? (n === 2 ? esc(seatName(0)) : 'Amarela') : 'Nós';
-  const lblOp = ON.spec ? (n === 2 ? esc(seatName(1)) : 'Azul') : 'Eles';
+  const lblMy = ON.spec ? (n === 2 ? esc(seatName(0)) : 'Amarela') : (n === 2 ? 'Você' : 'Nós');
+  const lblOp = ON.spec ? (n === 2 ? esc(seatName(1)) : 'Azul') : (n === 2 ? esc(seatName(1 - myT)) : 'Eles');
   const teamsum = st.burro ? '' :
     `<div class="teamsum"><span class="${meuWin ? 'win' : ''}">${lblMy}: ${tMy} na mão</span>
      <span class="${opWin ? 'win' : ''}">${lblOp}: ${tOp}</span></div>`;
@@ -2879,12 +3117,11 @@ const PROPS = {
     <path d="M18 30h26l-2.5 16a5 5 0 0 1-5 4.4h-11a5 5 0 0 1-5-4.4Z" fill="#fdf6df"/>
     <path d="M44 32h4a5 5 0 0 1 0 10h-3" fill="none" stroke="#fdf6df" stroke-width="3.4"/>
     <ellipse cx="31" cy="30" rx="13" ry="3.4" fill="#5a3a1e"/><ellipse cx="31" cy="29.4" rx="13" ry="3.2" fill="#7a4f28"/></svg>`,
-    `<svg viewBox="0 0 64 64"><rect x="24" y="14" width="16" height="8" rx="3" fill="#2f6f46"/>
-    <rect x="21" y="20" width="22" height="34" rx="7" fill="#3f9e62"/>
-    <rect x="21" y="30" width="22" height="12" fill="#f4ecd8"/>
-    <text x="32" y="39.5" text-anchor="middle" font-family="Arial" font-weight="900" font-size="8" fill="#2f6f46">GUARANÁ</text>
-    <rect x="27" y="10" width="10" height="5" rx="2" fill="#c9982e"/>
-    <ellipse class="shine" cx="27" cy="26" rx="2.4" ry="5" fill="#eafff0" opacity=".5"/></svg>`,
+    `<svg viewBox="0 0 64 64"><path d="M35 16 L39 4 L47 2.5" fill="none" stroke="#e8524a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M21 18 h22 v32 a11 4 0 0 1 -22 0 Z" fill="#3f9e62"/><path d="M21 18 h6 v35 a11 4 0 0 1 -6 -3 Z" fill="#57b87b"/>
+    <ellipse cx="32" cy="18" rx="11" ry="3.6" fill="#d7dfd9"/><ellipse cx="32" cy="17.6" rx="8" ry="2.2" fill="#a9b5ad"/>
+    <circle cx="32.5" cy="35" r="7.6" fill="#e8524a"/><circle cx="33.5" cy="34.4" r="4.3" fill="#fdf6df"/><circle cx="34.4" cy="34.2" r="2.2" fill="#241812"/>
+    <ellipse class="shine" cx="25" cy="30" rx="1.6" ry="6" fill="#eafff0" opacity=".5"/></svg>`,
     `<svg viewBox="0 0 64 64"><ellipse cx="32" cy="48" rx="22" ry="6" fill="#e6d9bc"/><ellipse cx="32" cy="46.5" rx="22" ry="6" fill="#f4ecd8"/>
     <circle cx="25" cy="40" r="8.5" fill="#e8b64f"/><circle cx="25" cy="38.6" r="8.2" fill="#f2c96b"/>
     <circle cx="39" cy="41" r="7.5" fill="#e0a83e"/><circle cx="39" cy="39.8" r="7.2" fill="#eec05f"/>
@@ -3050,7 +3287,7 @@ function customize(){
           <span class="tp" style="left:68%;top:70%;background:${c3}"></span></span>
       </span><span class="sn">${s.n}</span></div>`;
   }).join('');
-  const m = showModal(`<h2>Personalizar</h2>
+  const m = showModal(`<h2>Visual da mesa</h2>
     <div class="seclab">Mesa</div><div class="themes">${cards}</div>
     <div class="seclab">Pedras</div><div class="skinrow">${chips}</div>
     <div class="seclab">Fundo da mesa</div><div class="skinrow">${BGS.map(b => `
@@ -3064,8 +3301,8 @@ function customize(){
         <span class="szmini" style="width:${Math.round(19 * s.k)}px;height:${Math.round(38 * s.k)}px"></span>
         <span class="sn">${s.n}</span></div>`).join('')}</div>`,
     [
-      { label: 'Seguir a mesa do dia', ghost: true, fn: () => { store.del('dom_theme'); applyTheme(themeOfDay()); closeModal(); toastSafe('Agora a mesa muda sozinha, todo dia 🎲'); } },
-      { label: 'Fechar', fn: closeModal }
+      { label: 'Seguir a mesa do dia', ghost: true, fn: () => { store.del('dom_theme'); applyTheme(themeOfDay()); closeModal(); toast('Agora a mesa muda sozinha, todo dia 🎲'); } },
+      { label: 'Pronto', back: true, fn: closeModal }
     ]);
   m.querySelectorAll('.themecard').forEach(c => c.onclick = () => {
     SND.tap(); applyTheme(THEMES.find(x => x.id === c.dataset.th), true); customize();
@@ -3080,12 +3317,6 @@ function customize(){
     SND.tap(); applySize(SIZES.find(x => x.id === c.dataset.sz), true); customize();
   });
 }
-// toast só existe dentro do jogo; no menu, usa a linha de status
-function toastSafe(tx){
-  if ($('#game').classList.contains('hidden')) { netErr(tx); setTimeout(() => netErr(''), 2600); }
-  else toast(tx);
-}
-
 /* ---- placar de vida (só neste aparelho) ---- */
 function loadStats(){ try { return JSON.parse(store.get('dom_stats')) || { v: 0, d: 0 }; } catch (e) { return { v: 0, d: 0 }; } }
 function bumpStats(win){ const s = loadStats(); win ? s.v++ : s.d++; store.set('dom_stats', JSON.stringify(s)); }
@@ -3173,7 +3404,7 @@ const HIST = {
     const s = loadStats(), g = loadHist().g;
     const tot = s.v + s.d;
     if (!tot && !g.length) {
-      return showModal(`<h2>📊 Seu placar</h2><p class="sub">Nenhuma partida terminada ainda — bora jogar a primeira? 😄</p>`,
+      return showModal(`<h2>📊 Seu placar</h2><p class="sub">Nenhuma partida terminada ainda. Bora jogar a primeira? 😄</p>`,
         [{ label: 'Bora!', fn: closeModal }]);
     }
     const pct = tot ? Math.round(100 * s.v / tot) : 0;
@@ -3183,16 +3414,17 @@ const HIST = {
     const rows = g.slice(0, 12).map(r => {
       const ico = r.sc == null ? '🐴' : (r.w ? '🏆' : '😿');
       const placar = r.sc ? `<b>${r.sc[0]}×${r.sc[1]}</b>` : (r.w ? '<b>escapou</b>' : '<b>burro</b>');
-      const quem = r.eles && r.eles.length ? ` <span class="hq2">vs ${esc(r.eles.join(' & '))}</span>` : '';
+      const quem = r.eles && r.eles.length ? `<small>contra ${esc(r.eles.join(' e '))}</small>` : '';
       return `<div class="histrow"><span class="hico">${ico}</span> ${placar}
-        <span class="hmd">${esc(r.md.replace(/^[^ ]+ /, ''))}</span>${quem}
-        <span class="hq">${HIST.fmtWhen(r.t)}${r.on ? ' · online' : ''}</span></div>`;
+        <span class="hmd">${esc(modoCurto(r.md))}${quem}</span>
+        <span class="hq">${HIST.fmtWhen(r.t)}${r.on ? '<br>online' : ''}</span></div>`;
     }).join('');
-    const nota = tot > g.length ? `<p class="sub" style="font-size:11px;opacity:.65">detalhes guardados a partir do v2026.07.16</p>` : '';
+    const nota = tot > g.length ? `<p class="sub" style="font-size:11px;opacity:.65">as partidas mais antigas só contam no total</p>` : '';
     showModal(
       `<h2>📊 Seu placar</h2>
-       <p class="sub"><b>${tot}</b> ${tot === 1 ? 'partida' : 'partidas'} · <b>${s.v}</b> V · <b>${s.d}</b> D (${pct}%)</p>
-       <p class="sub">🔥 sequência: <b>${st2.cur}</b> · melhor: <b>${st2.best}</b>${duo.length ? ` &nbsp;·&nbsp; nas duplas: <b>${dv}</b>×<b>${dd}</b>` : ''}</p>
+       <div class="pts nums"><span><b>${s.v}</b>${s.v === 1 ? 'vitória' : 'vitórias'}</span><span><b>${s.d}</b>${s.d === 1 ? 'derrota' : 'derrotas'}</span>
+         <span><b>${st2.cur}</b>seguidas</span><span><b>${st2.best}</b>recorde</span></div>
+       <p class="sub" style="font-size:13px;color:var(--muted)">${pct}% de vitórias em ${tot} ${tot === 1 ? 'partida' : 'partidas'}${duo.length ? ` · nas duplas, ${dv} a ${dd}` : ''}</p>
        <div class="histbox">${rows || '<p class="sub">os detalhes das próximas partidas aparecem aqui</p>'}</div>${nota}`,
       [
         { label: confirmDel ? '⚠️ Apagar mesmo?' : 'Apagar histórico', ghost: true, fn: () => {
@@ -3200,16 +3432,18 @@ const HIST = {
             store.set('dom_hist', '{"g":[]}'); store.set('dom_stats', '{"v":0,"d":0}');
             statsLine(); closeModal(); toast('Placar zerado');
           } },
-        { label: 'Fechar', fn: closeModal }
+        { label: 'Fechar', back: true, fn: closeModal }
       ]);
   }
 };
 function statsLine(){
+  const g = GUARDA.le(), cl = $('#contaLocal');
+  if (cl) { cl.textContent = g ? 'continuar: ' + g.resumo : ''; cl.classList.toggle('hidden', !g); }
   const s = loadStats(), el = $('#statsLine');
   if (!el) return;
   if (!s.v && !s.d) { el.classList.add('hidden'); return; }
   el.classList.remove('hidden');
-  el.textContent = `na sua conta: ${s.v} ${s.v === 1 ? 'vitória' : 'vitórias'} · ${s.d} ${s.d === 1 ? 'derrota' : 'derrotas'}`;
+  el.textContent = `seu placar: ${s.v} ${s.v === 1 ? 'vitória' : 'vitórias'} · ${s.d} ${s.d === 1 ? 'derrota' : 'derrotas'}`;
 }
 
 function localHumanBuy(){
@@ -3217,6 +3451,7 @@ function localHumanBuy(){
   if (!LOCAL.on || busy || !st || st.finished || st.turn !== 0) return;
   if (!st.buy || CORE.legalMoves(st, 0).length || !st.dorme.length) return;
   CORE.applyBuy(st, 0);
+  GUARDA.salva();
   SND.deal(1); vibrate(6);
   renderAll();
   if (!CORE.legalMoves(st, 0).length && !st.dorme.length) {
@@ -3296,6 +3531,7 @@ const LOCAL = { on: false, m: null, idle: null };
 
 function showScreen(id){
   ['menu', 'wait', 'game'].forEach(s => $('#' + s).classList.toggle('hidden', s !== id));
+  voltaSync();
 }
 
 const AI_LVLS = [
@@ -3303,38 +3539,90 @@ const AI_LVLS = [
   { id: 'esperto', n: '🙂 Esperto' },
   { id: 'craque',  n: '🧠 Craque' }
 ];
+/* lbl vai pro histórico do placar (não mudar); t e d são o que aparece no menu */
 const MODE_LIST = [
-  { lbl: '👥 4 na mesa · 6 pedras + dorme',            cfg: { n: 4, per: 6, buy: false } },
-  { lbl: '👥 4 na mesa · 7 pedras',                    cfg: { n: 4, per: 7, buy: false } },
-  { lbl: '🐴 4 na mesa · Burrinho (cada um por si)',   cfg: { n: 4, per: 4, buy: true, burro: true } },
-  { lbl: '⚔️ 1 contra 1 · 7 pedras',                   cfg: { n: 2, per: 7, buy: false } },
-  { lbl: '⚔️ 1 contra 1 · 7 pedras (compra peças)',    cfg: { n: 2, per: 7, buy: true } }
+  { lbl: '👥 4 na mesa · 6 pedras + dorme', ic: '👥', t: 'Duplas, 6 pedras',
+    d: 'o clássico, com 4 no dorme', cfg: { n: 4, per: 6, buy: false } },
+  { lbl: '👥 4 na mesa · 7 pedras', ic: '👥', t: 'Duplas, 7 pedras',
+    d: 'todas na mão, sem dorme', cfg: { n: 4, per: 7, buy: false } },
+  { lbl: '🐴 4 na mesa · Burrinho (cada um por si)', ic: '🐴', t: 'Burrinho',
+    d: 'cada um por si, vale castigo', cfg: { n: 4, per: 4, buy: true, burro: true } },
+  { lbl: '⚔️ 1 contra 1 · 7 pedras', ic: '⚔️', t: '1 contra 1',
+    d: '7 pedras, sem comprar', cfg: { n: 2, per: 7, buy: false } },
+  { lbl: '⚔️ 1 contra 1 · 7 pedras (compra peças)', ic: '⚔️', t: '1 contra 1 com compra',
+    d: 'não encaixou? compra do dorme', cfg: { n: 2, per: 7, buy: true } }
 ];
-const modeLabel = c => (MODE_LIST.find(m =>
+const modeOf = c => MODE_LIST.find(m =>
   m.cfg.n === (c.n || 4) && m.cfg.per === (c.per || 6) && !!m.cfg.buy === !!c.buy &&
-  !!m.cfg.burro === !!c.burro) || MODE_LIST[0]).lbl;
-function modeMenu(cb){
-  let alvo = 6;
-  let nivel = AI_LVLS.some(l => l.id === store.get('dom_ai')) ? store.get('dom_ai') : 'esperto';
+  !!m.cfg.burro === !!c.burro) || (c.burro ? MODE_LIST[2] : MODE_LIST[0]);
+const modeLabel = c => modeOf(c).lbl;
+const modoCurto = lbl => (MODE_LIST.find(m => m.lbl === lbl) || { t: String(lbl).replace(/^[^ ]+ /, '') }).t;   // do histórico pro nome do menu
+/* escolha do jogo: um toque no modo já começa. Lembra o que você jogou por último. */
+function modeMenu(cb, op){
+  op = op || {};
+  const c0 = op.cfg || {}, g = k => store.get(k);
+  let alvo = c0.target || (['4', '6', '10'].includes(g('dom_alvo')) ? +g('dom_alvo') : 6);
+  let nivel = c0.ai || (AI_LVLS.some(l => l.id === g('dom_ai')) ? g('dom_ai') : 'esperto');
+  const ult = op.cfg ? MODE_LIST.indexOf(modeOf(op.cfg)) : (MODE_LIST[g('dom_modo')] ? +g('dom_modo') : 0);
+  const p = op.guardada;
+  const seg = (k, ops, v) => `<div class="seg" data-k="${k}">${ops.map(o =>
+    `<button class="${o[0] === v ? 'on' : ''}" data-v="${o[0]}">${o[1]}</button>`).join('')}</div>`;
   const m = showModal(`<h2>Como cês jogam?</h2>
-    <p class="sub">nas mesas de 4, vaga que sobrar vira robô</p>
-    <div class="seclab">Partida até</div>
-    <div class="skinrow">${[4, 6, 10].map(v =>
-      `<div class="skinchip tgtchip ${v === 6 ? 'on' : ''}" data-t="${v}"><span class="sn">${v} pontos</span></div>`).join('')}</div>
-    <div class="seclab">Robôs</div>
-    <div class="skinrow">${AI_LVLS.map(l =>
-      `<div class="skinchip aichip ${l.id === nivel ? 'on' : ''}" data-ai="${l.id}"><span class="sn">${l.n}</span></div>`).join('')}</div>
-    <p class="sub" style="font-size:11.5px;margin-top:2px">no Burrinho não tem placar — vale o castigo 🐴</p>`,
-    MODE_LIST.map(md => ({ label: md.lbl, fn: () => { closeModal(); store.set('dom_ai', nivel); cb({ ...md.cfg, target: alvo, ai: nivel }); } }))
-      .concat([{ label: 'voltar', ghost: true, fn: closeModal }]));
-  m.querySelectorAll('.tgtchip').forEach(c => c.onclick = () => {
-    SND.tap(); alvo = +c.dataset.t;
-    m.querySelectorAll('.tgtchip').forEach(x => x.classList.toggle('on', x === c));
+    ${op.sub ? `<p class="sub">${op.sub}</p>` : ''}
+    ${p ? `<button id="btnCont" class="bigbtn">▶️ Continuar partida<small>${esc(p.resumo)}</small></button>` : ''}
+    <div class="ajuste"><span>Partida até</span>${seg('alvo', [[4, '4'], [6, '6'], [10, '10']], alvo)}</div>
+    <div class="ajuste"><span>Robôs</span>${seg('nivel', AI_LVLS.map(l => [l.id, l.n.replace(/^\S+ /, '')]), nivel)}</div>
+    <div class="modos">${MODE_LIST.map((md, i) => `<button class="modo ${i === ult ? 'on' : ''}" data-i="${i}">
+      <i>${md.ic}</i><span><b>${md.t}</b><small>${md.d}</small></span></button>`).join('')}</div>`,
+    [{ label: 'Voltar', ghost: true, back: true, fn: closeModal }]);
+  m.querySelectorAll('.seg button').forEach(b => b.onclick = () => {
+    SND.tap();
+    if (b.parentNode.dataset.k === 'alvo') alvo = +b.dataset.v; else nivel = b.dataset.v;
+    b.parentNode.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
   });
-  m.querySelectorAll('.aichip').forEach(c => c.onclick = () => {
-    SND.tap(); nivel = c.dataset.ai;
-    m.querySelectorAll('.aichip').forEach(x => x.classList.toggle('on', x === c));
+  m.querySelectorAll('.modo').forEach(b => b.onclick = () => {
+    SND.tap(); closeModal();
+    store.set('dom_ai', nivel); store.set('dom_alvo', alvo); store.set('dom_modo', b.dataset.i);
+    cb({ ...MODE_LIST[b.dataset.i].cfg, target: alvo, ai: nivel });
   });
+  if (p) $('#btnCont').onclick = () => { SND.tap(); closeModal(); op.continua(p); };
+}
+
+/* fechou o app no meio da partida contra robôs? continua de onde parou */
+const GUARDA = {
+  salva(fim, pick){
+    if (!LOCAL.on || !view.st || !LOCAL.m) return;
+    store.set('dom_partida', JSON.stringify({ v: 1, t: now(), cfg: view.cfg, m: LOCAL.m, seats: view.seats,
+      st: CORE.pack(view.st), fim: fim ? 1 : 0, pick: pick ? 1 : 0 }));
+  },
+  apaga(){ store.del('dom_partida'); },
+  le(){
+    try {
+      const p = JSON.parse(store.get('dom_partida') || 'null');
+      if (!p || p.v !== 1 || !p.st || !p.m || !p.cfg || !Array.isArray(p.seats) || now() - p.t > 30 * 864e5) return null;
+      const n = p.cfg.n || 4, sc = p.m.score || [0, 0], md = modeOf(p.cfg);
+      if (p.seats.length < n) return null;
+      p.resumo = p.cfg.burro ? `${md.t}, ${p.m.roundNum || 1}ª rodada`
+        : n === 2 ? `${sc[0]} × ${sc[1]} contra ${p.seats[1].name}`
+        : `${sc[0]} × ${sc[1]} · ${md.t}`;
+      return p;
+    } catch (e) { return null; }
+  }
+};
+function continuaLocal(p){
+  hideSaiBar(); hidePassBar(); LOCAL.pick = !!p.pick;
+  view.online = false; view.spec = false; view.mySeat = 0; view.hostSeat = 0;
+  view.cfg = p.cfg; view.phase = 'play';
+  view.seats = p.seats; view.seats[0] = { name: myName || 'Você', av: myAv };
+  LOCAL.on = true; LOCAL.m = p.m; view.m = p.m;
+  onHumanPlay = localHumanPlay; onHumanBuy = localHumanBuy; onBotTake = null;
+  selected = null; busy = false;
+  view.st = CORE.unpack(p.st);
+  showScreen('game'); wakeLock(); rerollAmbience();
+  if (p.fim) return localDeal();
+  renderAll(true);
+  toast('De volta à mesa 👍');
+  setTimeout(localTick, 900);
 }
 
 function startLocal(cfg){
@@ -3364,6 +3652,7 @@ function startLocal(cfg){
   localDeal();
 }
 
+const daCasa = () => (view.st && view.st.n === 2) ? [1] : [1, 2, 3];      // quem está na mesa além de mim
 function localDeal(){
   selected = null; busy = false;
   view.st = CORE.newRound(LOCAL.m, view.cfg);
@@ -3372,7 +3661,7 @@ function localDeal(){
   rerollAmbience();
   renderAll(true);
   if (chance(.6)) {
-    const s = pick([1, 2, 3]);
+    const s = pick(daCasa());
     const tx = CHAT.maybe(s, seatAv(s), 'hi');
     if (tx) setTimeout(() => showBubble(s, esc(tx)), 900);
   }
@@ -3394,6 +3683,7 @@ async function localTick(){
   if (window.__PICKME) return;                    // esperando o "sai tu ou saio eu"
   const st = view.st;
   if (st.finished) return localFinish();
+  GUARDA.salva();
 
   if (st.turn === 0) {                                   // minha vez
     busy = false; renderAll();
@@ -3413,7 +3703,7 @@ async function localTick(){
         setTimeout(localTick, 700);
       });
       LOCAL.idle = setTimeout(() => {
-        if (LOCAL.on && view.st === st && st.turn === 0 && !st.finished) { SND.turn(); toast('Sua vez — é só passar!'); }
+        if (LOCAL.on && view.st === st && st.turn === 0 && !st.finished) { SND.turn(); toast('Sua vez! É só passar'); }
       }, 15000);
       return;
     }
@@ -3560,6 +3850,8 @@ async function localFinish(){
   if (f.type === 'burro') return localFinishBurro(st, f, m);
   if (f.team != null) m.score[f.team] += f.points;
   m.nextStarter = CORE.nextStarterFrom(st);
+  if (m.score[0] >= m.target || m.score[1] >= m.target) GUARDA.apaga();
+  else GUARDA.salva(true, f.team === 0 && (st.n || 4) === 4);
   const myT = 0;
   if (f.type === 'batida') {
     (f.team === myT ? SND.bat : SND.slap)();
@@ -3588,9 +3880,9 @@ async function localFinish(){
   renderAll();
   if ((m.score[0] === 5 && m.score[1] === 0) || (m.score[1] === 5 && m.score[0] === 0)) {
     const win = m.score[0] === 5 ? 0 : 1;
-    const zoador = [1, 2, 3].find(s2 => s2 % 2 === win) ?? 1;
-    const medroso = [1, 2, 3].find(s2 => s2 % 2 !== win);
-    setTimeout(() => { const tx = CHAT.maybe(zoador, seatAv(zoador), 'capote'); if (tx) showBubble(zoador, esc(tx)); }, 500);
+    const zoador = daCasa().find(s2 => s2 % 2 === win);
+    const medroso = daCasa().find(s2 => s2 % 2 !== win);
+    if (zoador != null) setTimeout(() => { const tx = CHAT.maybe(zoador, seatAv(zoador), 'capote'); if (tx) showBubble(zoador, esc(tx)); }, 500);
     if (medroso != null) setTimeout(() => { const tx = CHAT.maybe(medroso, seatAv(medroso), 'capoteMedo'); if (tx) showBubble(medroso, esc(tx)); }, 1300);
   }
   const over = m.score[0] >= m.target || m.score[1] >= m.target;
@@ -3623,6 +3915,7 @@ async function localFinishBurro(st, f, m){
   m.pen = m.pen || [0, 0, 0, 0];
   m.pen[f.burro]++;
   m.nextStarter = f.burro;
+  if (m.pen[f.burro] >= 4) GUARDA.apaga(); else GUARDA.salva(true);
   const souEu = f.burro === 0;
   if (souEu) { SND.tranca(); vibrate(80); }
   else { SND.slap(); confetti(20); vibrate([30, 40]); }
@@ -3643,6 +3936,12 @@ async function localFinishBurro(st, f, m){
   showModal(corpo, [{ label: 'Próxima rodada', fn: () => { closeModal(); localDeal(); } }]);
 }
 
+/* placar final: NÓS x ELES nas duplas; no 1 contra 1, os nomes */
+function fimHTML(ganhei, meu, dele){
+  const duelo = (view.cfg && view.cfg.n) === 2, rival = duelo ? esc(seatName(1 - view.mySeat)) : '';
+  return `<h2>${ganhei ? (duelo ? '🏆 Vitória!' : '🏆 Vitória da dupla!') : (duelo ? rival + ' levou essa…' : 'Eles levaram essa…')}</h2>
+    <div class="fimpl"><span>${duelo ? 'Você' : 'Nós'}<b>${meu}</b></span><i>×</i><span>${duelo ? rival : 'Eles'}<b>${dele}</b></span></div>`;
+}
 function localMatchEnd(){
   const m = LOCAL.m;
   if (view.m && view.m.burro) {
@@ -3656,12 +3955,12 @@ function localMatchEnd(){
     }, 300 + i * 600));
     return showModal(
       `<h2>${b === 0 ? '🐴 Você é o BURRO!' : '🐴 ' + esc(seatName(b)) + ' é o BURRO!'}</h2>
-       <p class="sub">${b === 0 ? 'a mão ia chegar a 8 pedras… acontece 🫠' : 'não aguentou o castigo — 8 pedras é demais'}</p>`,
+       <p class="sub">${b === 0 ? 'a mão ia chegar a 8 pedras… acontece 🫠' : 'não aguentou o castigo: 8 pedras é demais'}</p>`,
       [
+        { label: '🔁 Revanche', larga: true, fn: () => { closeModal(); startLocal(view.cfg); } },
         { label: '📤 Compartilhar', ghost: true, fn: shareEnd },
-        { label: '🔁 Revanche', fn: () => { closeModal(); startLocal(view.cfg); } },
-        { label: 'Voltar ao início', ghost: true, fn: () => { closeModal(); leaveLocal(); } }
-      ]);
+        { label: 'Voltar ao início', ghost: true, back: true, fn: () => { closeModal(); leaveLocal(); } }
+      ], { grade: true });
   }
   const winner = m.score[0] >= m.target ? 0 : 1;
   const mine = winner === 0;
@@ -3673,15 +3972,11 @@ function localMatchEnd(){
   const triste = botsF.find(s => s % 2 !== winner);
   if (feliz != null) setTimeout(() => { const tx = CHAT.maybe(feliz, seatAv(feliz), 'fimWin'); if (tx) showBubble(feliz, esc(tx), 2600); }, 300);
   if (triste != null) setTimeout(() => { const tx = CHAT.maybe(triste, seatAv(triste), 'fimLose'); if (tx) showBubble(triste, esc(tx), 2600); }, 900);
-  showModal(
-    `<h2>${mine ? ((LOCAL.m && view.st && view.st.n === 2) ? '🏆 Vitória!' : '🏆 Vitória da dupla!')
-             : ((view.st && view.st.n === 2) ? seatName(1) + ' levou essa…' : 'Eles levaram essa…')}</h2>
-     <p class="sub">NÓS <span class="pt">${m.score[0]}</span> × <span class="pt">${m.score[1]}</span> ELES</p>`,
-    [
-      { label: '📤 Compartilhar', ghost: true, fn: shareEnd },
-      { label: 'Revanche', fn: () => { closeModal(); LOCAL.m = CORE.newMatch(view.cfg.target || 6, view.cfg.burro); view.m = LOCAL.m; localDeal(); } },
-      { label: 'Menu', ghost: true, fn: () => { closeModal(); leaveLocal(); } }
-    ]);
+  showModal(fimHTML(mine, m.score[0], m.score[1]), [
+    { label: '🔁 Revanche', larga: true, fn: () => { closeModal(); LOCAL.m = CORE.newMatch(view.cfg.target || 6, view.cfg.burro); view.m = LOCAL.m; localDeal(); } },
+    { label: '📤 Compartilhar', ghost: true, fn: shareEnd },
+    { label: 'Voltar ao início', ghost: true, back: true, fn: () => { closeModal(); leaveLocal(); } }
+  ], { grade: true });
 }
 
 function leaveLocal(){
@@ -3703,18 +3998,18 @@ const ON = {
   spec: false, lastPack: null, lastMine: false
 };
 
-const netErr = tx => { $('#netStatus').textContent = tx; };
+const netErr = (tx, info) => { const e = $('#netStatus'); e.textContent = tx; e.classList.toggle('info', !!info); };
 
 function ensureMe(){
   myName = sanitizeName($('#nameIn').value);
-  if (!myName) { $('#nameIn').focus(); netErr('escreve teu nome primeiro 😉'); return null; }
+  if (!myName) { $('#nameIn').focus(); netErr('Escreve teu nome primeiro 😉'); return null; }
   netErr('');
   return { name: myName, av: myAv };
 }
 
 async function createRoom(){
   const me = ensureMe(); if (!me) return;
-  netErr('abrindo a mesa…');
+  netErr('Abrindo a mesa…', 1);
   try {
     let code = genCode();
     for (let i = 0; i < 5; i++) {
@@ -3730,33 +4025,33 @@ async function createRoom(){
     });
     netErr('');
     enterRoom(code);
-  } catch (e) { netErr('sem conexão com a mesa — tenta de novo'); }
+  } catch (e) { netErr('Sem internet agora. Tenta de novo daqui a pouco.'); }
 }
 
 async function joinRoom(codeRaw){
   const me = ensureMe(); if (!me) return;
   const code = String(codeRaw || '').toUpperCase().trim();
-  if (!/^[A-Z0-9]{4}$/.test(code)) return netErr('código tem 4 letras, tipo BRZ7');
-  netErr('procurando a mesa…');
+  if (!/^[A-Z0-9]{4}$/.test(code)) return netErr('O código tem 4 letras ou números, tipo BRZ7');
+  netErr('Procurando a mesa…', 1);
   try {
     const room = await NET.GET('rooms/' + code);
-    if (!room) return netErr('mesa não encontrada — confere o código');
+    if (!room) return netErr('Não achei essa mesa. Confere o código?');
     ON.id = store.get('dom_pid') || uid(); store.set('dom_pid', ON.id);
     if (Object.values(room.players || {}).some(p => p && p.id === ON.id)) ON.id = uid();  // 2ª aba no mesmo navegador
     const pl = room.players || {};
-    const cands = [];
-    for (let s = 0; s < 4; s++)                                   // 1º: meu antigo lugar (mesmo nome)
+    const cands = [], lug = (room.cfg && room.cfg.n) === 2 ? 2 : 4;   // no 1 contra 1 só existem dois lugares
+    for (let s = 0; s < lug; s++)                                 // 1º: meu antigo lugar (mesmo nome)
       if (pl[s] && pl[s].name && pl[s].name.toLowerCase() === me.name.toLowerCase()) cands.push(s);
-    for (let s = 0; s < 4; s++)                                   // 2º: vaga livre (na espera)
+    for (let s = 0; s < lug; s++)                                 // 2º: vaga livre (na espera)
       if (room.phase === 'wait' && !pl[s]) cands.push(s);
-    for (let s = 0; s < 4; s++)                                   // 3º: lugar de robô (jogo rolando)
+    for (let s = 0; s < lug; s++)                                 // 3º: lugar de robô (jogo rolando)
       if (room.phase !== 'wait' && pl[s] && pl[s].bot && !cands.includes(s)) cands.push(s);
     if (!cands.length) {
       netErr('');
       showModal(`<h2>Mesa cheia 😅</h2>
         <p class="sub">Os lugares da mesa <b>${code}</b> já têm dono. Quer assistir da arquibancada?</p>`, [
         { label: '👀 Assistir', fn: () => { closeModal(); enterSpec(code); } },
-        { label: 'Deixa pra lá', ghost: true, fn: closeModal }
+        { label: 'Deixa pra lá', ghost: true, back: true, fn: closeModal }
       ]);
       return;
     }
@@ -3767,10 +4062,10 @@ async function joinRoom(codeRaw){
       const chk = await NET.GET(`rooms/${code}/players/${s}`);
       if (chk && chk.id === ON.id) { seat = s; break; }
     }
-    if (seat < 0) return netErr('a mesa encheu agorinha 😅');
+    if (seat < 0) return netErr('A mesa encheu agorinha 😅');
     netErr('');
     enterRoom(code);
-  } catch (e) { netErr('sem conexão com a mesa'); }
+  } catch (e) { netErr('Sem internet agora. Tenta de novo daqui a pouco.'); }
 }
 
 function mySeatNow(rm){
@@ -3797,20 +4092,20 @@ const SPEC_MAX = 10;
 async function enterSpec(codeRaw){
   const me = ensureMe(); if (!me) return;
   const code = String(codeRaw || '').toUpperCase().trim();
-  netErr('chegando na arquibancada…');
+  netErr('Chegando na arquibancada…', 1);
   try {
     const room = await NET.GET('rooms/' + code);
-    if (!room) return netErr('mesa não encontrada — confere o código');
+    if (!room) return netErr('Não achei essa mesa. Confere o código?');
     ON.id = store.get('dom_pid') || uid(); store.set('dom_pid', ON.id);
     if (Object.values(room.players || {}).some(p => p && p.id === ON.id)) ON.id = uid();
     const vivos = Object.entries(room.spec || {}).filter(([k, s]) => s && now() - (s.t || 0) < 150000);
     if (!vivos.some(([k]) => k === ON.id) && vivos.length >= SPEC_MAX)
-      return netErr('a arquibancada tá lotada 😅');
+      return netErr('A arquibancada tá lotada 😅');
     await NET.PUT(`rooms/${code}/spec/${ON.id}`, { name: me.name, av: me.av, t: now() });
     netErr('');
     enterRoom(code, true);
     toast('👀 Você tá assistindo a mesa ' + code);
-  } catch (e) { netErr('sem conexão com a mesa'); }
+  } catch (e) { netErr('Sem internet agora. Tenta de novo daqui a pouco.'); }
 }
 async function claimSeat(s){
   const room = ON.sub && ON.sub.get();
@@ -3928,7 +4223,7 @@ function renderPause(room){
   const pausado = !!(pz && pz.on);
   if (ov) {
     ov.classList.toggle('hidden', !pausado);
-    if (pausado) $('#pauseWho').textContent = (pz.name || 'alguém') + ' pediu — todo mundo topou';
+    if (pausado) $('#pauseWho').textContent = (pz.name || 'alguém') + ' pediu e todo mundo topou';
     const br = $('#btnResume'); if (br) br.style.display = ON.spec ? 'none' : '';
   }
   if (pausado && !ON.pausedPrev) clearIdle();
@@ -3994,7 +4289,7 @@ function processG(g, fromMe){
     if (g.st === ON.lastPack) { renderTop(); renderOpps(); return; }
     // mesma sequência com estado DIFERENTE: duas jogadas cruzaram e a última gravada venceu
     if (ON.lastMine && !(g.ev && g.ev.s === view.mySeat))
-      toast('⚡ Tua jogada cruzou com a da mesa — valeu a da mesa');
+      toast('⚡ Tua jogada cruzou com a da mesa. Valeu a da mesa');
   }
   const first = ON.lastSeq < 0;
   const mine = !ON.spec && (fromMe || (g.ev && g.ev.s === view.mySeat));
@@ -4069,7 +4364,7 @@ function clearThink(){ clearTimeout(ON.think); if (ON.thinkSeat >= 0) hideBubble
 function clearIdle(){ clearTimeout(ON.idle); clearTimeout(ON.warn); }
 function armIdle(){
   clearIdle();
-  NOTIF.fire('É a sua vez! 🁫', 'Mesa ' + (ON.code || '') + ' — tão te esperando');
+  NOTIF.fire('É a sua vez!', 'Mesa ' + (ON.code || '') + ': tão te esperando');
   ON.idle = setTimeout(() => { SND.turn(); vibrate(20); toast('Sua vez!'); }, 15000);
   const lim = (window.__TURNMS || 120000);
   ON.warn = setTimeout(() => { SND.turn(); vibrate([30, 40, 30]); toast('⏱ Meio minuto pra jogar!'); }, Math.max(1000, lim - 30000));
@@ -4081,7 +4376,7 @@ async function writeG(st2, m2, ev, extraRoot){
   processG(body.g, true);                       // otimista: já mostro a minha jogada
   try { await NET.PATCH('rooms/' + ON.code, body); }
   catch (e) {
-    toast('A conexão falhou — sincronizando…');
+    toast('A conexão falhou, acertando a mesa…');
     const fresh = await NET.GET('rooms/' + ON.code).catch(() => null);
     if (fresh) { ON.lastSeq = -1; onRoom(fresh); }
   }
@@ -4288,7 +4583,7 @@ async function hostTimeout(seq, p){
   let drew = 0;
   while (st2.buy && !CORE.legalMoves(st2, p).length && st2.dorme.length) { CORE.applyBuy(st2, p); drew++; }
   const mv = CORE.aiChoose(st2, p, (view.cfg || {}).ai);
-  const extra = { ['chat/' + now() + '_' + p]: { s: p, t: '⏱ o tempo acabou — a mesa jogou por mim', ts: now() } };
+  const extra = { ['chat/' + now() + '_' + p]: { s: p, t: '⏱ o tempo acabou, a mesa jogou por mim', ts: now() } };
   let ev;
   if (mv) { CORE.applyPlay(st2, p, mv.tileId, mv.end); ev = { k: 'play', s: p }; }
   else    { CORE.applyPass(st2, p);                    ev = { k: 'pass', s: p }; }
@@ -4392,7 +4687,7 @@ async function dealOnline(freshMatch){
     phase: 'play', chat: null,
     g: { seq, st: CORE.pack(st), m, ev: { k: 'deal', s: view.mySeat }, t: now(),
          pick: pickSeat != null ? { s: pickSeat } : null }
-  }).catch(() => toast('Não consegui embaralhar — tenta de novo'));
+  }).catch(() => toast('Não consegui embaralhar. Tenta de novo'));
 }
 
 async function finishOnline(g){
@@ -4414,11 +4709,11 @@ async function finishOnline(g){
   const host = !ON.spec && view.mySeat === view.hostSeat;
   const btns = host
     ? [{ label: 'Dar as pedras agora', fn: () => { closeModal(); clearTimeout(ON.dealTimer); ON.dealTimer = null; dealOnline(false); } }]
-    : [{ label: 'Beleza', ghost: true, fn: closeModal }];
+    : [{ label: 'Ver a mesa', ghost: true, fn: closeModal }];
   let corpo;
   try { corpo = revealHTML(); }
   catch (e) { corpo = `<h2>Fim da mão</h2><p class="sub">placar atualizado</p>`; }
-  const m = showModal(corpo + `<p class="sub" id="nextIn"></p>`, btns);
+  showModal(corpo + `<p class="sub" id="nextIn"></p>`, btns, { volta: closeModal });
   let s = NEXT_CNT;
   const iv = setInterval(() => {
     const el = document.getElementById('nextIn');
@@ -4446,7 +4741,7 @@ async function finishBurroOnline(g, st, f){
   try { corpo = revealHTML(); } catch (e) { corpo = `<h2>Fim da rodada</h2>`; }
   showModal(corpo + `<p class="sub" id="nextIn"></p>`, host
     ? [{ label: 'Próxima rodada', fn: () => { closeModal(); clearTimeout(ON.dealTimer); ON.dealTimer = null; dealOnline(false); } }]
-    : [{ label: 'Beleza', ghost: true, fn: closeModal }]);
+    : [{ label: 'Ver a mesa', ghost: true, fn: closeModal }], { volta: closeModal });
   let s = NEXT_CNT;
   const iv = setInterval(() => {
     const el = document.getElementById('nextIn');
@@ -4474,7 +4769,7 @@ function matchEndOnline(){
   }
   ON.endShown = true;
   if (ON.spec) return specMatchEnd();
-  NOTIF.fire('Fim de partida! 🏁', 'Mesa ' + (ON.code || '') + ' — vem ver o placar');
+  NOTIF.fire('Fim de partida! 🏁', 'Mesa ' + (ON.code || '') + ': vem ver o placar');
   const m = view.m, myT = TEAM_OF(view.mySeat);
   if (view.cfg && view.cfg.burro) {
     const b = (m.pen || []).findIndex(x => x >= 4);
@@ -4484,30 +4779,27 @@ function matchEndOnline(){
     const host = !ON.spec && view.mySeat === view.hostSeat;
     return showModal(
       `<h2>${b === view.mySeat ? '🐴 Você é o BURRO!' : '🐴 ' + esc(seatName(b)) + ' é o BURRO!'}</h2>
-       <p class="sub">${b === view.mySeat ? 'a mão ia chegar a 8 pedras… acontece 🫠' : 'levou 4 castigos — a mesa agradece 😄'}</p>`,
+       <p class="sub">${b === view.mySeat ? 'a mão ia chegar a 8 pedras… acontece 🫠' : 'levou 4 castigos, a mesa agradece 😄'}</p>`,
       host
-        ? [{ label: '📤 Compartilhar', ghost: true, fn: shareEnd },
-           { label: '🔁 Revanche', fn: () => { closeModal(); dealOnline(true); } },
-           { label: 'Encerrar a mesa', ghost: true, fn: () => { closeModal(); leaveOnline(true); } }]
+        ? [{ label: '🔁 Revanche', larga: true, fn: () => { closeModal(); dealOnline(true); } },
+           { label: '📤 Compartilhar', ghost: true, fn: shareEnd },
+           { label: 'Encerrar a mesa', ghost: true, fn: () => { NET.DEL('rooms/' + ON.code).catch(() => {}); } }]
         : [{ label: '📤 Compartilhar', ghost: true, fn: shareEnd },
-           { label: 'Beleza', ghost: true, fn: closeModal }]);
+           { label: 'Beleza', ghost: true, back: true, fn: closeModal }], { grade: true });
   }
   const winner = m.score[0] >= m.target ? 0 : 1;
   const mine = winner === myT;
   bumpStats(mine); HIST.record(mine);
   if (mine) { SND.win(); confetti(); } else SND.tranca();
   const host = !ON.spec && view.mySeat === view.hostSeat;
-  const btns = host
-    ? [{ label: 'Revanche', fn: () => { closeModal(); dealOnline(true); } },
-       { label: 'Encerrar mesa', ghost: true, fn: () => { NET.DEL('rooms/' + ON.code).catch(() => {}); } }]
-    : [{ label: 'Sair da mesa', ghost: true, fn: () => leaveOnline(true) }];
-  btns.unshift({ label: '📤 Compartilhar', ghost: true, fn: shareEnd });
-  showModal(
-    `<h2>${mine ? ((LOCAL.m && view.st && view.st.n === 2) ? '🏆 Vitória!' : '🏆 Vitória da dupla!')
-             : ((view.st && view.st.n === 2) ? seatName(1) + ' levou essa…' : 'Eles levaram essa…')}</h2>
-     <p class="sub">NÓS <span class="pt">${m.score[myT]}</span> × <span class="pt">${m.score[1 - myT]}</span> ELES</p>
-     ${host ? '' : '<p class="sub" style="font-size:13px;color:var(--muted)">o dono da mesa decide a revanche…</p>'}`,
-    btns);
+  const btns = [
+    ...(host ? [{ label: '🔁 Revanche', larga: true, fn: () => { closeModal(); dealOnline(true); } }] : []),
+    { label: '📤 Compartilhar', ghost: true, fn: shareEnd },
+    host ? { label: 'Encerrar a mesa', ghost: true, fn: () => { NET.DEL('rooms/' + ON.code).catch(() => {}); } }
+         : { label: 'Sair da mesa', ghost: true, fn: () => leaveOnline(true) }];
+  showModal(fimHTML(mine, m.score[myT], m.score[1 - myT]) +
+    (host ? '' : '<p class="sub" style="font-size:13px;color:var(--muted)">o dono da mesa decide a revanche…</p>'),
+    btns, { grade: true });
 }
 
 function specMatchEnd(){
@@ -4521,7 +4813,7 @@ function specMatchEnd(){
     const b = (m.pen || []).findIndex(x => x >= 4);
     return showModal(
       `<h2>🐴 ${esc(seatName(b))} é o BURRO!</h2>
-       <p class="sub">levou 4 castigos — a mesa agradece 😄</p>
+       <p class="sub">levou 4 castigos, a mesa agradece 😄</p>
        <p class="sub" style="font-size:13px;color:var(--muted)">o dono da mesa decide a revanche…</p>`, btns);
   }
   const w = m.score[0] >= m.target ? 0 : 1;
@@ -4591,9 +4883,13 @@ function renderWait(){
   const host = !ON.spec && view.mySeat === view.hostSeat;
   const n = view.cfg.n || 4;
   const bm = $('#btnMode');
-  if (bm) { bm.textContent = modeLabel(view.cfg); bm.disabled = !host; }
+  if (bm) {
+    const md = modeOf(view.cfg);
+    bm.textContent = `${md.ic} ${md.t}${view.cfg.burro ? '' : ' · até ' + (view.cfg.target || 6)}${host ? '  ▾' : ''}`;
+    bm.disabled = !host;
+  }
   const tt = document.querySelector('.teamtags');
-  if (tt) tt.style.display = view.cfg.burro ? 'none' : '';
+  if (tt) tt.style.display = view.cfg.burro || n === 2 ? 'none' : '';
   const grid = $('#seatGrid'); grid.innerHTML = '';
   grid.classList.toggle('n2', n === 2);
   for (let s = 0; s < n; s++) {
@@ -4606,7 +4902,7 @@ function renderWait(){
          <div class="srole">${s === view.hostSeat ? 'dono da mesa' : (p.bot ? 'robô' : 'na mesa')}</div></div>
          ${s === view.hostSeat ? '<span class="hostStar">⭐</span>' : ''}`
       : `<div class="sav" style="opacity:.35">${avSVG('nino')}</div>
-         <div class="sinfo"><div class="sname">vaga aberta</div><div class="srole">toque pra sentar aqui · robô se ninguém vier</div></div>`;
+         <div class="sinfo"><div class="sname">vaga aberta</div><div class="srole">toca pra sentar</div></div>`;
     if (!p) { d.style.cursor = 'pointer'; d.onclick = () => ON.spec ? claimSeat(s) : moveSeat(s); }
     grid.appendChild(d);
   }
@@ -4614,9 +4910,9 @@ function renderWait(){
   $('#waitMsg').innerHTML = ON.spec
     ? `👀 Você tá <b>assistindo</b>. Esperando <b>${esc(seatName(view.hostSeat))}</b> dar as pedras… vagou lugar? Toca nele pra sentar 🪑`
     : host
-    ? (view.cfg.burro ? '🐴 No Burrinho é todos por si! Manda o código — pode começar que vaga vira robô.'
-       : n === 2 ? 'É mano a mano — manda o código pro rival. Pode começar que vaga vira robô.'
-                 : 'Manda o código pra galera. Dupla é quem senta de frente — pode começar que vaga vira robô.')
+    ? (view.cfg.burro ? '🐴 No Burrinho é cada um por si! Manda o código e pode começar, que vaga vira robô.'
+       : n === 2 ? 'É mano a mano: manda o código pro rival. Se ele não vier, joga um robô.'
+                 : 'Manda o código pra galera. Dupla é quem tem a mesma cor. Pode começar, que vaga vira robô.')
     : `Esperando <b>${esc(seatName(view.hostSeat))}</b> dar as pedras… (${nHum}/${n} na mesa)`;
   $('#btnStart').classList.toggle('hidden', !host);
   $('#btnSwap').classList.toggle('hidden', !host || n === 2);
@@ -4631,7 +4927,7 @@ async function moveSeat(s){
   if (old === view.hostSeat) {
     const nn = (room.cfg && room.cfg.n) || 4;
     const outros = [...Array(nn).keys()].filter(x => x !== old && room.players[x] && !room.players[x].bot);
-    if (outros.some(x => x < s)) return toast('O dono fica no menor assento — usa "Girar lugares"');
+    if (outros.some(x => x < s)) return toast('O dono da mesa não troca pra esse lugar. Usa "Girar lugares"');
   }
   SND.tap();
   const me = { ...room.players[old], lastSeen: now() };
@@ -4647,8 +4943,8 @@ async function startOnline(){
   if (!room) return;
   const used = new Set(Object.values(room.players || {}).map(p => p && p.av).filter(Boolean));
   const pool = ['zefa', 'beto', 'tiao', 'nino', 'rosinha', 'loro', 'caramelo', 'neno'].filter(a => !used.has(a));
-  const patch = {};
-  for (let s = 0; s < 4; s++) {
+  const patch = {}, lug = (view.cfg && view.cfg.n) === 2 ? 2 : 4;
+  for (let s = 0; s < lug; s++) {
     if (!(room.players || {})[s]) {
       const av = pool.shift() || 'nino';
       patch['players/' + s] = { name: botName(av), av, bot: true, id: 'bot' + s, lastSeen: now() };
@@ -4658,7 +4954,7 @@ async function startOnline(){
   const st = CORE.newRound(m, view.cfg);
   patch.phase = 'play'; patch.chat = null;
   patch.g = { seq: 1, st: CORE.pack(st), m, ev: { k: 'deal', s: view.mySeat }, t: now() };
-  await NET.PATCH('rooms/' + ON.code, patch).catch(() => toast('Falhou — tenta de novo'));
+  await NET.PATCH('rooms/' + ON.code, patch).catch(() => toast('Não deu certo. Tenta de novo'));
 }
 
 function hostModePick(){
@@ -4667,7 +4963,7 @@ function hostModePick(){
     if (!room || room.phase !== 'wait') return;
     const humans = Object.entries(room.players || {}).filter(([, p]) => p && !p.bot);
     if (cfg.n === 2 && humans.length > 2)
-      return toast('1x1 é só com 2 na mesa — alguém sai primeiro 😄');
+      return toast('1 contra 1 é só com 2 na mesa. Alguém sai primeiro 😄');
     if (cfg.n === 2) {
       const seats = humans.map(([s]) => +s).sort((a, b) => a - b);
       const patch = {};
@@ -4678,7 +4974,7 @@ function hostModePick(){
     }
     NET.PATCH('rooms/' + ON.code + '/cfg', { per: cfg.per, n: cfg.n, buy: !!cfg.buy, burro: !!cfg.burro,
       target: cfg.target || 6, ai: cfg.ai || 'esperto' }).catch(() => {});
-  });
+  }, { cfg: view.cfg, sub: 'vaga que sobrar vira robô' });
 }
 
 async function swapSeats(){
@@ -4709,7 +5005,7 @@ async function leaveOnline(write){
   try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
   tryUpdBar();
   view.online = false;
-  closeModal();
+  closeModal(); conviteFim();
   statsLine();
   buildPal();
   showScreen('menu');
@@ -4760,7 +5056,7 @@ function sendReact(r){
     ON.seen.add(key);
     NET.PATCH('rooms/' + ON.code + '/chat', { [key]: entry }).catch(() => {});
   } else if (LOCAL.on && chance(.45)) {
-    const s = pick([1, 2, 3]);
+    const s = pick(daCasa());
     setTimeout(() => {
       const tx = CHAT.maybe(s, seatAv(s), 'reply');
       if (tx) showBubble(s, esc(tx));
@@ -4844,7 +5140,7 @@ async function shareResult(rec){
     : (rec.nos || []).join(' & ');
   ctx.fillText(vs, W/2, burro ? 610 : 812);
   ctx.font = '32px "Patrick Hand", sans-serif'; ctx.globalAlpha = .7;
-  ctx.fillText(rec.md.replace(/^[^ ]+ /, '') + ' · ' + new Date(rec.t).toLocaleDateString('pt-BR'), W/2, burro ? 668 : 866);
+  ctx.fillText(modoCurto(rec.md) + ' · ' + new Date(rec.t).toLocaleDateString('pt-BR'), W/2, burro ? 668 : 866);
   ctx.globalAlpha = .85; ctx.font = '30px "Patrick Hand", sans-serif';
   ctx.fillText('joga também → chrismello0211.github.io/domino-da-galera', W/2, W - 84);
   ctx.globalAlpha = 1;
@@ -4869,7 +5165,7 @@ function updReady(reg){
   if (!bar) {
     bar = document.createElement('button');
     bar.id = 'updBar';
-    bar.textContent = '⬆️ Versão nova pronta — toque pra atualizar';
+    bar.textContent = '⬆️ Versão nova pronta. Toca pra atualizar';
     document.body.appendChild(bar);
   }
   bar.onclick = () => { bar.disabled = true; bar.textContent = 'Atualizando…';
@@ -4880,6 +5176,7 @@ function tryUpdBar(){ if (updRegPending) { const r = updRegPending; updRegPendin
 
 /* ---------- ajuda, avaliação e reporte de problema ---------- */
 const APP_PKG = 'io.github.chrismello0211.dominodagalera';
+const LOJA = 'https://play.google.com/store/apps/details?id=' + APP_PKG;
 const CONTACT_MAIL = 'christopherhallan@gmail.com';
 const IN_TWA = (() => {                                 // aberto pelo app da Play Store?
   try {
@@ -4903,98 +5200,142 @@ function reportProblem(){
   const sala = view.online && ON.code ? ON.code + (ON.spec ? ' (espectador)' : '') : (local ? 'partida contra robôs' : 'nenhuma');
   const url = 'mailto:' + CONTACT_MAIL + '?subject=' + encodeURIComponent('Dominó da Galera: problema ' + ver) +
               '&body=' + encodeURIComponent(reportBody(ver, sala));
-  showModal('<h2>🐞 Reportar problema</h2><p class="sub">Conta o que aconteceu. O e-mail já vai com a versão do app e o código da mesa, pra achar o erro mais rápido.</p>', [
+  showModal('<h2>🐞 Avisar de um erro</h2><p class="sub">Conta o que aconteceu. O e-mail já vai com a versão do app e o código da mesa, pra achar o erro mais rápido.</p>', [
     { label: '📧 Abrir e-mail', fn: () => { closeModal(); const a = document.createElement('a'); a.href = url; a.click(); } },
     { label: 'Copiar o endereço', ghost: true, fn: async () => {
         try { await navigator.clipboard.writeText(CONTACT_MAIL); toast('Copiado: ' + CONTACT_MAIL, 3200); }
         catch (e) { toast(CONTACT_MAIL, 4200); }
         closeModal();
       } },
-    { label: 'Voltar', ghost: true, fn: closeModal }
+    { label: 'Voltar', ghost: true, back: true, fn: closeModal }
   ]);
 }
 function helpMenu(){
   showModal('<h2>💬 Ajuda e contato</h2><p class="sub">Achou um erro ou tem uma ideia? Fala com a gente.</p>', [
     ...(IN_TWA ? [{ label: '⭐ Avaliar na Play Store', fn: () => {
-        closeModal(); window.open('https://play.google.com/store/apps/details?id=' + APP_PKG, '_blank');
+        closeModal(); window.open(LOJA, '_blank');
       } }] : []),
-    { label: '🐞 Reportar um problema', ghost: IN_TWA, fn: () => { closeModal(); reportProblem(); } },
-    { label: 'Voltar', ghost: true, fn: closeModal }
+    { label: '🐞 Avisar de um erro', ghost: IN_TWA, fn: reportProblem },
+    { label: 'Voltar', ghost: true, back: true, fn: closeModal }
   ]);
 }
 
 function gameMenu(){
-  const inGame = LOCAL.on || (view.online && ON.code);
-  showModal(`<h2>Mesa</h2>`, [
-    { label: 'Como funciona', ghost: true, fn: () => showModal(rulesHTML(view.cfg), [{ label: 'Fechei', fn: closeModal }]) },
-    { label: 'Som: ' + (soundOn ? 'ligado 🔊' : 'mudo 🔇'), ghost: true, fn: () => { soundOn = !soundOn; closeModal(); gameMenu(); } },
-    { label: '💡 Dicas: ' + (hintsOn ? 'ligadas' : 'desligadas'), ghost: true, fn: () => {
+  const on = view.online && ON.code, jogo = on && view.phase === 'play' && !ON.spec;
+  const refaz = fn => () => { fn(); gameMenu(); };
+  showModal(on ? `<h2>Mesa ${ON.code}</h2><p class="sub">quem tiver o código entra no lugar de um robô ou assiste</p>` : '<h2>Mesa</h2>', [
+    ...(on ? [{ label: '📤 Convidar mais gente', ghost: true, larga: true, fn: convidar }] : []),
+    { label: '📖 Regras', ghost: true, fn: () => showModal(rulesHTML(view.cfg), [{ label: 'Entendi', fn: closeModal }]) },
+    { label: soundOn ? '🔊 Som ligado' : '🔇 Som desligado', ghost: true,
+      fn: refaz(() => { soundOn = !soundOn; store.set('dom_som', soundOn ? '1' : '0'); }) },
+    { label: '💡 Dicas ' + (hintsOn ? 'ligadas' : 'desligadas'), ghost: true, fn: refaz(() => {
         hintsOn = !hintsOn; store.set('dom_hints', hintsOn ? '1' : '0');
         if (view.st) renderHand();
-        closeModal(); gameMenu();
-      } },
-    { label: '🎨 Personalizar', ghost: true, fn: () => { closeModal(); customize(); } },
+      }) },
+    { label: '🎨 Visual', ghost: true, fn: customize },
     ...(LOCAL.on ? [{
-      label: '🤖 Robôs: ' + (AI_LVLS.find(l => l.id === (view.cfg || {}).ai) || AI_LVLS[1]).n,
-      ghost: true, fn: () => {
+      label: '🤖 Robôs: ' + (AI_LVLS.find(l => l.id === (view.cfg || {}).ai) || AI_LVLS[1]).n.replace(/^\S+ /, ''),
+      ghost: true, fn: refaz(() => {
         const cur = AI_LVLS.findIndex(l => l.id === (view.cfg || {}).ai);
         const nx = AI_LVLS[(Math.max(cur, 0) + 1) % AI_LVLS.length];
         view.cfg.ai = nx.id; store.set('dom_ai', nx.id);
-        closeModal(); gameMenu();
+      })
+    }] : []),
+    ...(on && !ON.spec ? [{
+      label: !NOTIF.granted() ? '🔔 Avisar a vez' : NOTIF.pref() ? '🔔 Aviso ligado' : '🔕 Aviso desligado', ghost: true,
+      fn: () => {
+        if (!NOTIF.granted()) { NOTIF.ask().then(gameMenu); return; }
+        store.set('dom_notif', NOTIF.pref() ? '0' : '1'); gameMenu();
       }
     }] : []),
-    ...(view.online && ON.code && !ON.spec ? [{
-      label: '🔔 Aviso de vez: ' + (NOTIF.granted() ? (NOTIF.pref() ? 'ligado' : 'desligado') : 'ativar'),
-      ghost: true, fn: () => {
-        if (!NOTIF.granted()) { NOTIF.ask().then(() => { closeModal(); gameMenu(); }); return; }
-        store.set('dom_notif', NOTIF.pref() ? '0' : '1');
-        closeModal(); gameMenu();
-      }
-    }] : []),
-    ...(view.online && ON.code && view.phase === 'play' && !ON.spec ? [{
-      label: '⏸️ Pedir pausa', ghost: true, fn: () => { closeModal(); requestPause(); }
-    }] : []),
-    { label: '🐞 Reportar problema', ghost: true, fn: () => { closeModal(); reportProblem(); } },
-    ...(inGame ? [{
-      label: 'Sair da mesa', ghost: true, fn: () => {
-        closeModal();
-        if (view.online) leaveOnline(true); else leaveLocal();
-      }
-    }] : []),
-    { label: 'Voltar ao jogo', fn: closeModal }
-  ]);
+    ...(jogo ? [{ label: '☕ Pedir pausa', ghost: true, fn: () => { closeModal(); requestPause(); } }] : []),
+    { label: '🐞 Avisar de erro', ghost: true, fn: reportProblem },
+    { label: 'Sair da mesa', ghost: true, larga: true, fn: () => {
+        if (on) return confirmaSair();
+        closeModal(); leaveLocal(); toast('Partida guardada. É só tocar em jogar pra continuar 👍', 3200);
+      } },
+    { label: 'Voltar ao jogo', back: true, fn: closeModal }
+  ], { grade: true });
 }
 
+/* convite com a mesa já rolando: abre o compartilhar do celular, ou copia */
+async function convidar(){
+  const tx = inviteText();
+  if (navigator.share) {
+    try { await navigator.share({ text: tx }); return; } catch (e) { if (e && e.name === 'AbortError') return; }
+  }
+  try { await navigator.clipboard.writeText(tx); toast('Convite copiado 📋'); }
+  catch (e) { toast('Código da mesa: ' + ON.code, 4200); }
+}
 function inviteText(){
   const link = location.href.split('#')[0] + '#' + ON.code;
-  return `Bora um dominó? 🁢 Mesa *${ON.code}* → ${link}`;
+  return `Bora um dominó? É só tocar pra entrar na mesa *${ON.code}*: ${link}`;
 }
 
 const APP_NEWS = [
-  '👀 <b>Modo espectador</b>: mesa cheia? Assiste ao vivo, manda torcida e senta quando vagar',
-  '🐶🦜 <b>Caramelo e Loro</b> ganharam retrato desenhado — a mesa ficou 100% ilustrada',
-  '🛠️ Consertado o retrato gigante que cobria as pedras e a jogada que sumia da mesa',
-  '🔌 Quem cai no meio da partida aparece com contagem regressiva e o robô assume em 1 minuto: a mesa não trava mais',
-  '🎯 Pontuação corrigida: lá-e-lô só conta quando as duas cabeças da pedra servem às duas pontas',
-  '💬 Novo botão <b>Ajuda e contato</b>: avalie o app ou reporte um problema',
+  '🔎 <b>Pedras bem maiores na mesa</b>, e a sua mão inteira aparece sem precisar arrastar',
+  '▶️ <b>Partida guardada</b>: saiu no meio do jogo contra robôs? Continua de onde parou',
+  '💌 Quem abre o <b>link do convite</b> já cai no botão de entrar na mesa',
+  '📱 O botão <b>voltar</b> do celular não fecha mais o jogo sem querer',
 ];
 const ONB = [
-  { e: '🁫', t: 'Bem-vindo à mesa!', x: 'Casa os números das pedras e seja o primeiro a esvaziar a mão: isso é <b>bater</b>. Nas mesas de 4, você e o parceiro da frente são uma <b>dupla</b>.' },
+  { e: '<span class="mt">' + halfHTML(6) + halfHTML(4) + '<span class="mid"></span></span>', t: 'Bem-vindo à mesa!', x: 'Casa os números das pedras e seja o primeiro a esvaziar a mão: isso é <b>bater</b>. Nas mesas de 4, você e o parceiro da frente são uma <b>dupla</b>.' },
   { e: '👆', t: 'Jogar é simples', x: 'Toca numa pedra da tua mão e escolhe a ponta da mesa. Se nenhuma servir, o jogo te avisa e você <b>passa</b> (ou compra, no modo com dorme).' },
-  { e: '🏆', t: 'Pontos e malandragem', x: 'Batida simples vale <b>1</b> · de carroça <b>2</b> · lá-e-lô <b>3</b> · cruzada <b>4</b>. Se a mesa <b>trancar</b>, vence quem tiver menos na mão. Primeiro a chegar na meta leva!' }
+  { e: '🏆', t: 'Pontos e malandragem', x: '<span class="pts"><span><b>1</b>simples</span><span><b>2</b>de carroça</span><span><b>3</b>lá-e-lô</span><span><b>4</b>cruzada</span></span>Se a mesa <b>trancar</b>, vence quem tiver menos pontos na mão. Primeiro a chegar na meta leva!' }
 ];
 function showOnboard(i){
   i = i || 0;
   const s = ONB[i], last = i === ONB.length - 1;
   showModal(
-    `<div style="font-size:52px;line-height:1">${s.e}</div>
-     <h2>${s.t}</h2><p class="sub" style="text-align:left">${s.x}</p>
+    `<div class="obe">${s.e}</div>
+     <h2>${s.t}</h2><p class="sub obx">${s.x}</p>
      <div class="obdots">${ONB.map((_, j) => `<span class="${j === i ? 'on' : ''}"></span>`).join('')}</div>`,
     [
       { label: last ? 'Bora jogar!' : 'Próximo', fn: () => { closeModal();
           if (last) store.set('dom_onboard', '1'); else showOnboard(i + 1); } },
-      ...(last ? [] : [{ label: 'Pular', ghost: true, fn: () => { store.set('dom_onboard', '1'); closeModal(); } }])
+      ...(last ? [] : [{ label: 'Pular', ghost: true, back: true, fn: () => { store.set('dom_onboard', '1'); closeModal(); } }])
     ]);
+}
+
+/* rosto escolhido, no menu */
+function mostraEu(){ $('#avPic').innerHTML = avSVG(myAv); }
+function escolheAvatar(){
+  const m = showModal(`<h2>Quem é você na mesa?</h2><div id="avGrid">${AVATARS.map(a =>
+    `<button class="avpick ${a.id === myAv ? 'on' : ''}" data-av="${a.id}"><span class="cara">${avSVG(a.id)}</span>${a.n}</button>`).join('')}</div>`,
+    [{ label: 'Voltar', ghost: true, back: true, fn: closeModal }]);
+  m.querySelectorAll('.avpick').forEach(b => b.onclick = () => {
+    SND.tap(); myAv = b.dataset.av; store.set('dom_av', myAv);
+    mostraEu(); closeModal();
+  });
+}
+
+/* chegou pelo link do WhatsApp: mostra quem chamou e deixa o botão de entrar na frente */
+function conviteFim(){
+  $('#menu').classList.remove('convidado');
+  $('#btnInvite').classList.add('hidden');
+  $('#convite').classList.add('hidden');
+}
+async function convite(code){
+  const cx = $('#convite'), b = $('#btnInvite');
+  $('#menu').classList.add('convidado');
+  b.textContent = 'Entrar na mesa ' + code;
+  b.onclick = () => { SND.unlock(); SND.tap(); joinRoom(code); };
+  b.classList.remove('hidden'); cx.classList.remove('hidden');
+  cx.textContent = 'Você foi chamado pra jogar!';
+  try {
+    const room = await NET.GET('rooms/' + code);
+    if (!$('#menu').classList.contains('convidado')) return;
+    if (!room) {
+      conviteFim();
+      try { history.replaceState(history.state, '', location.pathname + location.search); } catch (e) {}
+      return netErr('A mesa ' + code + ' já acabou. Quer abrir outra?', 1);
+    }
+    const gente = Object.values(room.players || {}).filter(p => p && !p.bot && p.name);
+    if (!gente.length) return;
+    const outros = gente.length - 1;
+    cx.innerHTML = `<b>${esc(gente[0].name)}</b> te chamou pra jogar!` +
+      (outros === 1 ? `<br><b>${esc(gente[1].name)}</b> já sentou também.` : outros ? `<br>Já tem ${gente.length} pessoas na mesa.` : '');
+  } catch (e) {}
 }
 
 function newsCheck(){
@@ -5015,6 +5356,7 @@ function boot(){
   applySkin(initialSkin());
   applyBg(initialBg());
   hintsOn = store.get('dom_hints') !== '0';
+  soundOn = store.get('dom_som') !== '0';
   const virgem = !store.get('dom_ver') && !store.get('dom_onboard');
   newsCheck();
   if (virgem) setTimeout(() => showOnboard(0), 450);
@@ -5027,14 +5369,14 @@ function boot(){
         NET.GET('rooms/' + ds.code).then(room => {
           if (!room || room.phase === 'end' || !(room.players || {})[ds.seat]) { store.set('dom_seat', ''); return; }
           showModal(`<h2>Voltar pra mesa?</h2>
-            <p class="sub">Você estava na mesa <b>${esc(ds.code)}</b> — dá pra retomar seu lugar.</p>`,
+            <p class="sub">Você estava na mesa <b>${esc(ds.code)}</b> e seu lugar ainda tá lá.</p>`,
             [{ label: '🔄 Voltar pra mesa', fn: () => {
                 closeModal();
                 myName = ds.name || myName; myAv = ds.av || myAv;
                 if (ds.id) { ON.id = ds.id; store.set('dom_pid', ds.id); }
                 enterRoom(ds.code);
               } },
-             { label: 'Agora não', ghost: true, fn: () => { store.set('dom_seat', ''); closeModal(); } }]);
+             { label: 'Agora não', ghost: true, back: true, fn: () => { store.set('dom_seat', ''); closeModal(); } }]);
         }).catch(() => {});
       }
     }
@@ -5048,21 +5390,10 @@ function boot(){
     d.innerHTML = halfHTML(a) + halfHTML(b) + '<span class="mid"></span>';
     mt.appendChild(d);
   });
-  // escolha de avatar
-  const row = $('#avRow');
-  AVATARS.forEach(a => {
-    const b = document.createElement('button');
-    b.className = 'avpick'; b.dataset.av = a.id; b.title = a.n;
-    b.innerHTML = avSVG(a.id);
-    b.onclick = () => {
-      SND.tap(); myAv = a.id; store.set('dom_av', myAv);
-      row.querySelectorAll('.avpick').forEach(x => x.classList.toggle('on', x.dataset.av === myAv));
-    };
-    row.appendChild(b);
-  });
   const savedAv = store.get('dom_av');
   myAv = AVATARS.some(a => a.id === savedAv) ? savedAv : 'caramelo';
-  row.querySelector('[data-av="' + myAv + '"]').classList.add('on');
+  mostraEu();
+  $('#btnAv').onclick = () => { SND.tap(); escolheAvatar(); };
   const savedName = store.get('dom_name');
   if (savedName) $('#nameIn').value = savedName;
   $('#nameIn').addEventListener('change', () => store.set('dom_name', sanitizeName($('#nameIn').value)));
@@ -5077,19 +5408,21 @@ function boot(){
   $('#btnLocal').onclick = () => {
     SND.unlock(); SND.tap();
     myName = sanitizeName($('#nameIn').value) || 'Você';
-    modeMenu(cfg => startLocal(cfg));
+    modeMenu(startLocal, { guardada: GUARDA.le(), continua: continuaLocal });
   };
   $('#btnCreate').onclick = () => { SND.unlock(); SND.tap(); createRoom(); };
   $('#btnJoinShow').onclick = () => {
-    SND.tap();
-    $('#joinBox').classList.toggle('hidden');
-    $('#codeIn').focus();
+    SND.tap(); netErr('');
+    const fechou = $('#joinBox').classList.toggle('hidden');
+    if (!fechou) $('#codeIn').focus();
   };
-  $('#btnRules').onclick = () => { SND.tap(); showModal(rulesHTML(null), [{ label: 'Fechei', fn: closeModal }]); };
+  $('#btnRules').onclick = () => { SND.tap(); showModal(rulesHTML(null), [{ label: 'Entendi', fn: closeModal }]); };
   // ---- instalar como app (PWA) ----
   const isStandalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
   const isiOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent);
   const btnInstall = $('#btnInstall');
+  const naLoja = /android/i.test(navigator.userAgent);                        // Android: app da Play Store
+  if (btnInstall && naLoja) btnInstall.textContent = '📲 Baixar na Play Store';
   if (btnInstall && !isStandalone()) btnInstall.classList.remove('hidden');   // mostra p/ iOS e Android
   window.addEventListener('beforeinstallprompt', e => {                        // Android: guarda o convite nativo
     e.preventDefault(); DEFERRED_INSTALL = e;
@@ -5102,6 +5435,7 @@ function boot(){
   });
   if (btnInstall) btnInstall.onclick = async () => {
     SND.tap();
+    if (naLoja) { window.open(LOJA, '_blank'); return; }
     if (DEFERRED_INSTALL) {                                                     // Android: dispara o instalador nativo
       DEFERRED_INSTALL.prompt();
       const r = await DEFERRED_INSTALL.userChoice.catch(() => null);
@@ -5114,13 +5448,13 @@ function boot(){
            <p>📲 <b>No iPhone/iPad (Safari):</b></p>
            <p>1. Toque em <b>Compartilhar</b> (o quadradinho com a setinha ↑, embaixo).</p>
            <p>2. Role e toque em <b>“Adicionar à Tela de Início”</b>.</p>
-           <p>Pronto — vai virar o app <b>Dominó da Galera</b>, sem a barra do navegador.</p>
+           <p>Pronto: vira o app <b>Dominó da Galera</b>, sem a barra do navegador.</p>
          </div>`
       : `<div class="rules">
            <p>📲 <b>No Android (Chrome):</b></p>
            <p>1. Toque no menu <b>⋮</b> (três pontinhos, canto superior).</p>
            <p>2. Escolha <b>“Instalar app”</b> (ou “Adicionar à tela inicial”).</p>
-           <p>Pronto — vai virar o app <b>Dominó da Galera</b>, em tela cheia.</p>
+           <p>Pronto: vira o app <b>Dominó da Galera</b>, em tela cheia.</p>
          </div>`;
     showModal('<h2>Instalar o app</h2>' + passos, [{ label: 'Entendi', fn: closeModal }]);
   };
@@ -5134,7 +5468,7 @@ function boot(){
     if (view.mySeat === view.hostSeat) {
       showModal(`<h2>Fechar a mesa?</h2><p class="sub">todo mundo sai junto</p>`, [
         { label: 'Fechar mesa', fn: () => { closeModal(); NET.DEL('rooms/' + ON.code).catch(() => {}); } },
-        { label: 'voltar', ghost: true, fn: closeModal }
+        { label: 'Voltar', ghost: true, back: true, fn: closeModal }
       ]);
     } else leaveOnline(true);
   };
@@ -5168,6 +5502,7 @@ function boot(){
     if ($('#game').classList.contains('hidden')) return;
     const c = $('#chain'); c.classList.add('noanim');
     renderBoard(!!selected);
+    cabeMao();
     setTimeout(() => c.classList.remove('noanim'), 60);
   });
 
@@ -5176,10 +5511,9 @@ function boot(){
   // link direto: dominó.html#ABCD
   const h = (location.hash || '').replace('#', '').toUpperCase();
   if (/^[A-Z0-9]{4}$/.test(h)) {
-    $('#joinBox').classList.remove('hidden');
     $('#codeIn').value = h;
-    $('#nameIn').focus();
-    netErr('achou a mesa ' + h + ' — só falta teu nome');
+    convite(h);
+    if (!$('#nameIn').value) $('#nameIn').focus();
   }
 
   if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {

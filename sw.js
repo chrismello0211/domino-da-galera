@@ -1,4 +1,4 @@
-/* Dominó da Galera — Service Worker v4
+/* Dominó da Galera: Service Worker
    - documento (index.html): REDE primeiro, cache como reserva
    - estáticos (manifesto, ícones): cache primeiro, atualiza por baixo
    - Firebase e cross-origin: NÃO intercepta (multiplayer intacto)
@@ -60,8 +60,10 @@ self.addEventListener('fetch', e => {
     e.respondWith(
       fetch(req)
         .then(res => {
-          const copy = res.clone();
-          caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {});
+          if (res.ok) {                                    // página de erro do servidor não entra no cache
+            const copy = res.clone();
+            caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {});
+          }
           return res;
         })
         .catch(() => caches.match(req).then(r => r || caches.match('./index.html')))
@@ -73,8 +75,10 @@ self.addEventListener('fetch', e => {
     caches.match(req).then(cached => {
       const net = fetch(req)
         .then(res => {
-          const copy = res.clone();
-          caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {});
+          if (res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {});
+          }
           return res;
         })
         .catch(() => cached);
