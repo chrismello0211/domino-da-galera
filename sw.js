@@ -24,7 +24,8 @@ self.addEventListener('install', e => {
 self.addEventListener('activate', e => {
   e.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
+      /* outros apps moram no mesmo endereço: só apaga caches do próprio Dominó */
+      .then(keys => Promise.all(keys.filter(k => k.startsWith('domino-') && k !== CACHE).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -39,7 +40,7 @@ self.addEventListener('notificationclick', e => {
   e.notification.close();
   e.waitUntil(
     self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(cs => {
-      for (const c of cs) if ('focus' in c) return c.focus();
+      for (const c of cs) if (c.url.startsWith(self.registration.scope) && 'focus' in c) return c.focus();
       return self.clients.openWindow('./');
     })
   );
